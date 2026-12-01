@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我的合同 - 安居租房系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="logo">安居租房系统</div>
+    <div class="nav">
+      <a href="houses.html">房源列表</a>
+      <a href="detail.html">房源详情</a>
+      <a href="contract.html">我的合同</a>
+      <a href="bill.html">我的账单</a>
+      <a href="admin.html">后台管理</a>
+      <a href="login.html">登录</a>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>房屋租赁合同</h1>
+
+  <table>
+    <tr>
+      <th width="100">合同编号</th><td>HT-2026-1118</td>
+      <th width="100">合同状态</th><td>待签署</td>
+    </tr>
+    <tr>
+      <th>出租方</th><td>张建国</td>
+      <th>承租方</th><td>王小明</td>
+    </tr>
+    <tr>
+      <th>房源</th><td>阳光花园 3幢 602 室</td>
+      <th>租期</th><td>2026-12-01 至 2027-11-30</td>
+    </tr>
+    <tr>
+      <th>月租金</th><td>3200 元</td>
+      <th>押金</th><td>3200 元（押一付三）</td>
+    </tr>
+  </table>
+
+  <h2>合同条款</h2>
+  <div class="box">
+    <p><b>第一条 房屋基本情况</b><br>
+      甲方将西湖区文三路 90 号阳光花园 3 幢 602 室出租给乙方使用，建筑面积 89 平方米。</p>
+
+    <p><b>第二条 租赁期限</b><br>
+      租期自 2026 年 12 月 1 日起至 2027 年 11 月 30 日止。</p>
+
+    <p><b>第三条 租金与支付方式</b><br>
+      月租金 3200 元（含物业费），押一付三，首期支付 12800 元。乙方应于每季度开始前 5 日内支付下一期租金。</p>
+
+    <p><b>第四条 押金及退还</b><br>
+      乙方支付押金 3200 元。租赁期满且无违约、结清费用后，押金由甲方在合理时间内退还。</p>
+
+    <p><b>第五条 维修责任</b><br>
+      房屋主体结构和原有设施的自然损坏由甲方负责维修；单次维修费用在 200 元以下由乙方承担。</p>
+
+    <p><b>第六条 违约责任</b><br>
+      乙方逾期支付租金超过 7 日，甲方可按日收取应付金额 0.5% 的违约金；逾期超过 15 日，甲方有权解除合同。</p>
+  </div>
+
+  <h2>AI 合同审核</h2>
+  <div class="tip">
+    <b>风险提示（AI 自动识别，仅供参考）：</b>
+    <br>1. 第四条「押金由甲方在合理时间内退还」没有写明天数，容易发生纠纷，建议补充「验收后 7 个工作日内退还」。
+    <br>2. 第五条 200 元以下维修费由乙方承担，建议加上「非乙方人为损坏」的前提。
+    <br>3. 合同未约定清洁费，若房东另行收取缺少依据。
+  </div>
+
+  <h2>签署</h2>
+  <div class="box">
+    <p>
+      <label><input type="checkbox" checked> 我已阅读并同意以上全部条款</label>
+    </p>
+    <p>
+      短信验证码：<input type="text" value="832146" style="width:100px">
+      &nbsp;<button class="btn" type="button">获取验证码</button>
+    </p>
+    <p>
+      <button class="btn btn-main" type="button">确认签署</button>
+      &nbsp;
+      <button class="btn" type="button">退回修改</button>
+      &nbsp;
+      <button class="btn" type="button">下载合同</button>
+    </p>
+    <p class="gray" style="margin-bottom:0">签署后合同自动归档，房源状态变为「已租出」。演示环境签署仅为模拟流程。</p>
+  </div>
+</div>
+
+<div class="footer">软件工程综合实训 第6组 · 演示数据，仅用于作业展示</div>
+</body>
+</html>

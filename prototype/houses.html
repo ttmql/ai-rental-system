@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>房源列表 - 安居租房系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="logo">安居租房系统</div>
+    <div class="nav">
+      <a href="houses.html">房源列表</a>
+      <a href="detail.html">房源详情</a>
+      <a href="contract.html">我的合同</a>
+      <a href="bill.html">我的账单</a>
+      <a href="admin.html">后台管理</a>
+      <a href="login.html">登录</a>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>房源列表</h1>
+
+  <div class="box">
+    区域：
+    <select>
+      <option>全部</option>
+      <option>西湖区</option>
+      <option>滨江区</option>
+      <option>拱墅区</option>
+    </select>
+    &nbsp;租金：
+    <select>
+      <option>不限</option>
+      <option>2000以下</option>
+      <option>2000-3500</option>
+      <option>3500以上</option>
+    </select>
+    &nbsp;户型：
+    <select>
+      <option>不限</option>
+      <option>1室</option>
+      <option>2室</option>
+      <option>3室</option>
+    </select>
+    &nbsp;
+    <button class="btn btn-main">搜索</button>
+    <button class="btn">重置</button>
+    <span class="gray">（共 128 套房源）</span>
+  </div>
+
+  <table>
+    <tr>
+      <th width="110">图片</th>
+      <th>房源信息</th>
+      <th width="100">租金</th>
+      <th width="80">状态</th>
+      <th width="130">操作</th>
+    </tr>
+    <tr>
+      <td><div class="img">房源图片</div></td>
+      <td>
+        <b>阳光花园 2室1厅 89㎡</b><br>
+        <span class="gray">西湖区文三路 · 朝南 · 精装 · 6/18层</span>
+      </td>
+      <td class="price">3200 元/月</td>
+      <td>可预约</td>
+      <td><a href="detail.html">查看详情</a></td>
+    </tr>
+    <tr>
+      <td><div class="img">房源图片</div></td>
+      <td>
+        <b>钱塘公寓 2室2厅 95㎡</b><br>
+        <span class="gray">滨江区江南大道 · 朝南 · 精装 · 11/26层</span>
+      </td>
+      <td class="price">3450 元/月</td>
+      <td>可预约</td>
+      <td><a href="detail.html">查看详情</a></td>
+    </tr>
+    <tr>
+      <td><div class="img">房源图片</div></td>
+      <td>
+        <b>翠苑一区 2室1厅 78㎡</b><br>
+        <span class="gray">西湖区翠苑 · 朝南 · 简装 · 3/6层</span>
+      </td>
+      <td class="price">2850 元/月</td>
+      <td>可预约</td>
+      <td><a href="detail.html">查看详情</a></td>
+    </tr>
+    <tr>
+      <td><div class="img">房源图片</div></td>
+      <td>
+        <b>运河宸品 2室1厅 86㎡</b><br>
+        <span class="gray">拱墅区运河东路 · 朝东南 · 精装 · 15/32层</span>
+      </td>
+      <td class="price">3300 元/月</td>
+      <td>已租出</td>
+      <td><a href="detail.html">查看详情</a></td>
+    </tr>
+    <tr>
+      <td><div class="img">房源图片</div></td>
+      <td>
+        <b>古荡新村 2室1厅 75㎡</b><br>
+        <span class="gray">西湖区古荡 · 朝南 · 简装 · 2/6层</span>
+      </td>
+      <td class="price">2680 元/月</td>
+      <td>可预约</td>
+      <td><a href="detail.html">查看详情</a></td>
+    </tr>
+  </table>
+
+  <p style="margin-top:12px">
+    <a href="#">上一页</a> &nbsp; 1 &nbsp; <a href="#">2</a> &nbsp; <a href="#">3</a> &nbsp; <a href="#">下一页</a>
+  </p>
+
+  <div class="tip">
+    AI 推荐：根据你的浏览记录（预算 3000 左右、两室、近地铁），推荐「阳光花园 2室1厅」和「翠苑一区 2室1厅」。
+  </div>
+</div>
+
+<div class="footer">软件工程综合实训 第6组 · 演示数据，仅用于作业展示</div>
+</body>
+</html>

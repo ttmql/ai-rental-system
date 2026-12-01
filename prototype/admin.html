@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>后台管理 - 安居租房系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="logo">安居租房系统</div>
+    <div class="nav">
+      <a href="houses.html">房源列表</a>
+      <a href="detail.html">房源详情</a>
+      <a href="contract.html">我的合同</a>
+      <a href="bill.html">我的账单</a>
+      <a href="admin.html">后台管理</a>
+      <a href="login.html">登录</a>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>后台管理</h1>
+
+  <h2>运营数据</h2>
+  <table style="margin-bottom:15px">
+    <tr>
+      <th>房屋出租率</th><th>在租房源</th><th>本月租金流水</th><th>注册用户</th><th>待审核房源</th>
+    </tr>
+    <tr>
+      <td>87.5%</td>
+      <td>428 套</td>
+      <td>136.8 万元</td>
+      <td>1246 人</td>
+      <td>6 套</td>
+    </tr>
+  </table>
+
+  <h2>房源审核</h2>
+  <table>
+    <tr>
+      <th width="90">编号</th>
+      <th>房源标题</th>
+      <th width="110">房东</th>
+      <th width="100">租金</th>
+      <th width="110">提交时间</th>
+      <th width="80">状态</th>
+      <th width="130">操作</th>
+    </tr>
+    <tr>
+      <td>H-1024</td>
+      <td>文一西路小区 2室1厅 82㎡</td>
+      <td>张国强</td>
+      <td>3050 元/月</td>
+      <td>2026-11-09</td>
+      <td>待审核</td>
+      <td>
+        <button class="btn" type="button">通过</button>
+        <button class="btn" type="button">驳回</button>
+      </td>
+    </tr>
+    <tr>
+      <td>H-1025</td>
+      <td>古荡新村 2室1厅 75㎡</td>
+      <td>李秀兰</td>
+      <td>2680 元/月</td>
+      <td>2026-11-09</td>
+      <td>待审核</td>
+      <td>
+        <button class="btn" type="button">通过</button>
+        <button class="btn" type="button">驳回</button>
+      </td>
+    </tr>
+    <tr>
+      <td>H-1022</td>
+      <td>运河宸品 2室1厅 86㎡</td>
+      <td>陈志远</td>
+      <td>3300 元/月</td>
+      <td>2026-11-08</td>
+      <td>已通过</td>
+      <td><a href="#">查看</a></td>
+    </tr>
+    <tr>
+      <td>H-1019</td>
+      <td>钱塘公寓 2室2厅 95㎡</td>
+      <td>王海燕</td>
+      <td>3450 元/月</td>
+      <td>2026-11-07</td>
+      <td>已通过</td>
+      <td><a href="#">查看</a></td>
+    </tr>
+  </table>
+
+  <h2>系统参数</h2>
+  <table style="width:700px">
+    <tr>
+      <th width="200">参数名称</th>
+      <th width="120">当前值</th>
+      <th>说明</th>
+    </tr>
+    <tr><td>看房预约提前时限</td><td><input type="text" value="24" style="width:60px"> 小时</td><td>最早可预约的时间</td></tr>
+    <tr><td>取消预约截止时限</td><td><input type="text" value="2" style="width:60px"> 小时</td><td>逾期取消记为爽约</td></tr>
+    <tr><td>每月爽约上限</td><td><input type="text" value="3" style="width:60px"> 次</td><td>超过后暂停预约 7 天</td></tr>
+    <tr><td>逾期催缴起始天数</td><td><input type="text" value="3" style="width:60px"> 天</td><td>应缴日之后开始催缴</td></tr>
+    <tr><td>违约金比例</td><td><input type="text" value="0.5" style="width:60px"> %/日</td><td>最高不超过月租 20%</td></tr>
+  </table>
+  <p><button class="btn btn-main" type="button">保存参数</button></p>
+
+  <h2>公告发布</h2>
+  <div class="box" style="width:600px">
+    <p>
+      公告标题：<input type="text" style="width:380px">
+    </p>
+    <p>
+      公告内容：<br>
+      <textarea rows="4" style="width:570px"></textarea>
+    </p>
+    <p>
+      <button class="btn btn-main" type="button">发布公告</button>
+      <button class="btn" type="button">存为草稿</button>
+    </p>
+  </div>
+
+  <h2>最近公告</h2>
+  <table>
+    <tr>
+      <th>标题</th><th width="110">类型</th><th width="110">发布时间</th><th width="80">状态</th>
+    </tr>
+    <tr><td>11 月租房旺季服务保障公告</td><td>平台公告</td><td>2026-11-01</td><td>已发布</td></tr>
+    <tr><td>关于押金退还可在线申请的通知</td><td>功能上线</td><td>2026-10-20</td><td>已发布</td></tr>
+    <tr><td>房源实拍图规范升级说明</td><td>规则更新</td><td>—</td><td>草稿</td></tr>
+  </table>
+</div>
+
+<div class="footer">软件工程综合实训 第6组 · 演示数据，仅用于作业展示</div>
+</body>
+</html>

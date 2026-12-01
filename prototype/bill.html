@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我的账单 - 安居租房系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="logo">安居租房系统</div>
+    <div class="nav">
+      <a href="houses.html">房源列表</a>
+      <a href="detail.html">房源详情</a>
+      <a href="contract.html">我的合同</a>
+      <a href="bill.html">我的账单</a>
+      <a href="admin.html">后台管理</a>
+      <a href="login.html">登录</a>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>我的账单</h1>
+
+  <table style="margin-bottom:15px">
+    <tr>
+      <th>待缴金额</th><th>已缴金额</th><th>押金余额</th><th>逾期天数</th>
+    </tr>
+    <tr>
+      <td class="price">3420 元</td>
+      <td>12800 元</td>
+      <td>3200 元</td>
+      <td>0 天</td>
+    </tr>
+  </table>
+
+  <h2>租金账单</h2>
+  <table>
+    <tr>
+      <th width="130">账单号</th>
+      <th width="90">账期</th>
+      <th width="120">类型</th>
+      <th width="90">金额</th>
+      <th width="110">应缴日期</th>
+      <th width="80">状态</th>
+      <th>操作</th>
+    </tr>
+    <tr>
+      <td>BL-2026-1201</td>
+      <td>2026-12</td>
+      <td>租金</td>
+      <td class="price">3200 元</td>
+      <td>2026-12-05</td>
+      <td>待缴</td>
+      <td><a href="#pay">去支付</a></td>
+    </tr>
+    <tr>
+      <td>BL-2026-1202</td>
+      <td>2026-11</td>
+      <td>水电燃气</td>
+      <td class="price">220 元</td>
+      <td>2026-12-05</td>
+      <td>待缴</td>
+      <td><a href="#pay">去支付</a></td>
+    </tr>
+    <tr>
+      <td>BL-2026-0901</td>
+      <td>2026-09</td>
+      <td>租金（季付）</td>
+      <td>9600 元</td>
+      <td>2026-09-01</td>
+      <td>已缴</td>
+      <td><a href="#">查看流水</a></td>
+    </tr>
+    <tr>
+      <td>BL-2026-0801</td>
+      <td>2026-08</td>
+      <td>押金</td>
+      <td>3200 元</td>
+      <td>2026-08-20</td>
+      <td>已缴</td>
+      <td><a href="#">查看收据</a></td>
+    </tr>
+  </table>
+
+  <h2 id="pay">支付</h2>
+  <div class="box" style="width:420px">
+    <p>应付金额：<span class="price" style="font-size:18px">3420 元</span></p>
+    <p>
+      <label><input type="radio" name="pay" checked> 模拟支付（余额）</label>
+      <label><input type="radio" name="pay"> 模拟支付（银行卡）</label>
+    </p>
+    <p><button class="btn btn-main" type="button">确认支付</button></p>
+    <p class="gray" style="margin-bottom:0">演示环境使用模拟支付，不对接真实支付渠道，点击确认即视为到账。</p>
+  </div>
+
+  <h2>押金说明</h2>
+  <p>
+    押金 3200 元已于 2026-08-20 收取。退租验收合格、结清水电燃气费用后，押金在 7 个工作日内退还。
+    逾期未退可按合同约定主张违约金。
+  </p>
+
+  <p class="gray">提示：逾期第 3 天系统自动催缴，违约金按日 0.5% 计算，最高不超过月租金的 20%。</p>
+</div>
+
+<div class="footer">软件工程综合实训 第6组 · 演示数据，仅用于作业展示</div>
+</body>
+</html>
