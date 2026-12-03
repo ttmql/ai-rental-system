@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}房源列表{% endblock %}
+{% block page %}houses{% endblock %}
+{% block content %}
+<h1>房源列表</h1>
+<form id="filters" class="box filters">
+  <label>区域
+    <select name="district">
+      <option value="">全部</option>
+      {% for district in districts %}<option>{{ district }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>租金
+    <select name="budget">
+      <option value="">不限</option>
+      <option value="under-2000">低于 2000 元</option>
+      <option value="2000-3500">2000–3500 元</option>
+      <option value="over-3500">高于 3500 元</option>
+    </select>
+  </label>
+  <label>户型
+    <select name="rooms">
+      <option value="">不限</option>
+      <option value="1">1 室</option>
+      <option value="2">2 室</option>
+      <option value="3">3 室</option>
+    </select>
+  </label>
+  <button class="btn btn-main" type="submit">搜索</button>
+  <button class="btn" type="reset">重置</button>
+</form>
+<details class="box">
+  <summary>AI 找房</summary>
+  <form id="ai-search" class="filters">
+    <label for="ai-message">用一句话说出找房条件</label>
+    <input id="ai-message" name="message" maxlength="300"
+           placeholder="例如：找滨江区 3000 元以内的两居室" required>
+    <button class="btn btn-main" type="submit">AI 搜索</button>
+  </form>
+  <p id="ai-status" aria-live="polite"></p>
+</details>
+<p id="list-status" aria-live="polite"></p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">房源信息</th><th scope="col">月租</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+    <tbody id="house-list"></tbody>
+  </table>
+</div>
+{% endblock %}

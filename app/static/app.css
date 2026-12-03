@@ -1,0 +1,61 @@
+.wrap {
+  width: min(1000px, calc(100% - 2rem));
+}
+
+.app-nav,
+.app-nav nav,
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-nav {
+  justify-content: space-between;
+}
+
+.app-nav .logo {
+  float: none;
+}
+
+.login-box {
+  max-width: 22rem;
+  margin: 4rem auto 2rem;
+}
+
+#login-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.filters input {
+  flex: 1 1 14rem;
+}
+
+.filters[hidden] {
+  display: none;
+}
+
+details .filters {
+  margin-top: 0.75rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+#house-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.8rem;
+}
+
+#house-facts div {
+  border-top: 1px solid #ddd;
+  padding-top: 0.4rem;
+}
+
+#house-facts dd {
+  margin: 0.25rem 0 0;
+}

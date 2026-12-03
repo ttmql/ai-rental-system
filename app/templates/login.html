@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<section class="box login-box">
+  <h1>安居租房系统</h1>
+  <form id="login-form">
+    <label for="phone">手机号</label>
+    <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{11}"
+           autocomplete="username" maxlength="11" required>
+    <label for="password">密码</label>
+    <input id="password" name="password" type="password" autocomplete="current-password"
+           maxlength="128" required>
+    <label><input type="checkbox" name="remember_me"> 记住我（7 天）</label>
+    <button class="btn btn-main" type="submit">登录</button>
+  </form>
+  <p id="login-status" aria-live="polite"></p>
+</section>
+{% endblock %}

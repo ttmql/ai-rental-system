@@ -1,1 +1,7 @@
 /_build/
+/.venv/
+/.idea/
+/.env
+/.env.*
+!/.env.example
+__pycache__/
