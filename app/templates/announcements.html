@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}公告{% endblock %}
+{% block content %}
+<h1>公告</h1>
+{% for item in announcements %}
+<section class="box">
+  <h2>{{ item.title }}</h2>
+  <p>{{ item.category }} · {{ item.published_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  <p class="preserve-lines">{{ item.content }}</p>
+</section>
+{% else %}<p>暂无已发布公告。</p>{% endfor %}
+{% endblock %}

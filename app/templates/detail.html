@@ -8,6 +8,10 @@
   <h1 id="house-title"></h1>
   <p><strong class="price" id="house-rent"></strong> <span id="house-terms"></span></p>
   <p id="house-address"></p>
+  {% if role == 'tenant' %}
+  <button class="btn" id="favorite-button" type="button">收藏房源</button>
+  <span id="favorite-status" aria-live="polite"></span>
+  {% endif %}
   <h2>基本信息</h2>
   <dl id="house-facts"></dl>
   <h2>配套设施</h2>

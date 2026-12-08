@@ -17,6 +17,32 @@ PUBLIC_HOUSE_FIELDS = """
     payment_terms, available_date, viewing_method, facilities, description, status
 """
 
+AI_ORDER = {
+    "rent_asc": "monthly_rent ASC, house_id",
+    "rent_desc": "monthly_rent DESC, house_id",
+    "area_asc": "area ASC, house_id",
+    "area_desc": "area DESC, house_id",
+}
+
+ORIENTATION_ALIASES = {
+    f"朝{direction}": (direction, f"{direction}向", f"正{direction}", f"面朝{direction}")
+    for direction in ("南", "北", "东", "西", "东南", "东北", "西南", "西北")
+}
+DECORATION_ALIASES = {
+    "简装": ("简装修", "简单装修"),
+    "精装": ("精装修", "精致装修"),
+}
+
+
+def _matched_houses(filters, params, order="house_id"):
+    where = " AND ".join(filters)
+    with engine.connect() as connection:
+        records = connection.execute(
+            text(f"SELECT {PUBLIC_HOUSE_FIELDS} FROM house WHERE {where} ORDER BY {order}"),
+            params,
+        ).mappings()
+        return [dict(record) for record in records]
+
 
 def list_houses(district=None, budget=None, rooms=None, max_rent=None, available_only=False):
     filters = ["status = 1" if available_only else "status IN (1, 3)"]
@@ -37,13 +63,71 @@ def list_houses(district=None, budget=None, rooms=None, max_rent=None, available
     }.get(budget)
     if budget_filter:
         filters.append(budget_filter)
-    where = " AND ".join(filters)
-    with engine.connect() as connection:
-        records = connection.execute(
-            text(f"SELECT {PUBLIC_HOUSE_FIELDS} FROM house WHERE {where} ORDER BY house_id"),
-            params,
-        ).mappings()
-        return [dict(record) for record in records]
+    return _matched_houses(filters, params)
+
+
+def search_available_houses(intent):
+    filters = ["status = 1"]
+    params = {}
+    orientations = [word for value in intent.orientations
+                    for word in (value, *ORIENTATION_ALIASES.get(value, ()))]
+    decorations = [word for value in intent.decorations
+                   for word in (value, *DECORATION_ALIASES.get(value, ()))]
+    for name, values, condition in (
+        ("districts", intent.included_districts, "district = ANY(:districts)"),
+        ("excluded_districts", intent.excluded_districts, "NOT (district = ANY(:excluded_districts))"),
+        ("orientations", orientations, "btrim(orientation) = ANY(:orientations)"),
+        ("decorations", decorations, "btrim(decoration) = ANY(:decorations)"),
+    ):
+        if values:
+            filters.append(condition)
+            params[name] = values
+    if intent.max_rent is not None:
+        filters.append("monthly_rent <= :max_rent")
+        params["max_rent"] = intent.max_rent
+    for column, _, _, bounds in intent.numeric_filters():
+        if bounds is not None:
+            for index, (operator, value) in enumerate(bounds.comparisons()):
+                key = f"{column}_{index}"
+                filters.append(f"{column} {operator} :{key}")
+                params[key] = value
+    for name, value, condition in (
+        ("rooms", intent.rooms, "substring(room_type from '([0-9]+)室') = :rooms"),
+        ("halls", intent.halls, "substring(room_type from '([0-9]+)厅') = :halls"),
+        ("bathrooms", intent.bathrooms, "substring(room_type from '([0-9]+)卫') = :bathrooms"),
+        ("has_elevator", intent.has_elevator, "has_elevator = :has_elevator"),
+        ("move_in_by", intent.move_in_by, "available_date <= :move_in_by"),
+        ("payment_terms", intent.payment_terms, "btrim(payment_terms) = :payment_terms"),
+    ):
+        if value is not None:
+            filters.append(condition)
+            if name in ("rooms", "halls", "bathrooms"):
+                value = str(value)
+            elif name == "has_elevator":
+                value = int(value)
+            params[name] = value
+    if intent.top_floor is not None:
+        filters.append("floor_no = total_floors" if intent.top_floor else "floor_no < total_floors")
+    if intent.room_options:
+        filters.append("substring(room_type from '([0-9]+)室') = ANY(:room_options)")
+        params["room_options"] = [str(value) for value in intent.room_options]
+    for index, keyword in enumerate(intent.location_keywords):
+        key = f"location_{index}"
+        filters.append(f"""strpos(lower(concat_ws(' ', community, address, title)), :{key}) > 0""")
+        params[key] = keyword.lower()
+    facility_tokens = """regexp_split_to_array(lower(facilities), '[、,，/;；[:space:]]+')"""
+    if intent.any_facilities:
+        filters.append(f"{facility_tokens} && CAST(:any_facilities AS text[])")
+        params["any_facilities"] = [facility.lower() for facility in intent.any_facilities]
+    for name, facilities, operator in (
+        ("facility", intent.facilities, ""),
+        ("excluded_facility", intent.excluded_facilities, "NOT "),
+    ):
+        for index, facility in enumerate(facilities):
+            key = f"{name}_{index}"
+            filters.append(f"{operator}(:{key} = ANY({facility_tokens}))")
+            params[key] = facility.lower()
+    return _matched_houses(filters, params, AI_ORDER.get(intent.sort, "house_id"))
 
 
 def get_house(house_id):
@@ -67,3 +151,12 @@ def get_user(phone):
             """),
             {"phone": phone},
         ).mappings().one_or_none()
+
+
+def create_tenant(phone, real_name, password_hash):
+    with engine.begin() as connection:
+        return connection.execute(text("""
+            INSERT INTO sys_user (phone, real_name, password_hash, role_code)
+            VALUES (:phone, :real_name, :password_hash, 'tenant')
+            ON CONFLICT (phone) DO NOTHING RETURNING user_id
+        """), {"phone": phone, "real_name": real_name, "password_hash": password_hash}).scalar_one_or_none()

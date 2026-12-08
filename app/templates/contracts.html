@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}我的合同{% endblock %}
+{% block content %}
+<h1>我的合同</h1>
+{% if role == 'landlord' and approved_houses %}
+<h2>发起签约</h2>
+<form class="box entry-form" method="post" data-api="/api/contracts">
+  <label>已上架房源 <select name="house_id">
+    {% for house in approved_houses %}<option value="{{ house.house_id }}">{{ house.title }}</option>{% endfor %}
+  </select></label>
+  <label>租客手机号 <input name="tenant_phone" type="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required></label>
+  <label>租期开始 <input name="start_date" type="date" required></label>
+  <label>租期结束 <input name="end_date" type="date" required></label>
+  <label class="full-row">合同条款 <textarea name="contract_text" rows="6" maxlength="8000" required></textarea></label>
+  <button class="btn btn-main" type="submit">发给租客签署</button>
+  <p data-form-status class="full-row" aria-live="polite"></p>
+</form>
+{% endif %}
+{% set statuses = {0:'已退回',1:'待签署',2:'已签署'} %}
+<h2>合同列表</h2>
+{% for contract in contracts %}
+<section class="box">
+  <h3><a href="/contract.html?contract_id={{ contract.contract_id }}">{{ contract.title }}</a></h3>
+  <p>{{ contract.contract_no }} · {{ statuses[contract.status] }} · {{ contract.start_date }} 至 {{ contract.end_date }}</p>
+</section>
+{% else %}<p>暂无合同。</p>{% endfor %}
+{% endblock %}

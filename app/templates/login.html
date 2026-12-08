@@ -4,7 +4,7 @@
 {% block content %}
 <section class="box login-box">
   <h1>安居租房系统</h1>
-  <form id="login-form">
+  <form id="login-form" method="post" action="/api/auth/login">
     <label for="phone">手机号</label>
     <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{11}"
            autocomplete="username" maxlength="11" required>
@@ -15,5 +15,6 @@
     <button class="btn btn-main" type="submit">登录</button>
   </form>
   <p id="login-status" aria-live="polite"></p>
+  <p>还没有账号？<a href="/register.html">注册租客账号</a></p>
 </section>
 {% endblock %}

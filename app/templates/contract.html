@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}合同详情{% endblock %}
+{% block content %}
+<p><a href="/contracts.html">返回我的合同</a></p>
+<h1>{{ contract.title }}</h1>
+{% set statuses = {0:'已退回',1:'待签署',2:'已签署'} %}
+<p>{{ contract.contract_no }} · {{ statuses[contract.status] }}</p>
+<p>房东 {{ contract.landlord_name }} · 租客 {{ contract.tenant_name }}</p>
+<p>租期 {{ contract.start_date }} 至 {{ contract.end_date }} · 月租 {{ contract.monthly_rent }} 元 · 押金 {{ contract.deposit }} 元 · {{ contract.payment_terms }}</p>
+<h2>合同条款</h2>
+<p class="preserve-lines">{{ contract.contract_text }}</p>
+<form method="post" data-api="/api/contracts/{{ contract.contract_id }}/review">
+  <button class="btn" type="submit">检查条款</button>
+  <span data-form-status aria-live="polite"></span>
+</form>
+{% if contract.ai_risk_notes %}
+<p class="tip preserve-lines">规则检查提示（供参考）<br>{{ contract.ai_risk_notes }}</p>
+{% endif %}
+{% if contract.status == 1 and role == "tenant" %}
+<h2>模拟签署</h2>
+<div class="box">
+  <form method="post" data-api="/api/contracts/{{ contract.contract_id }}/code" data-output="code">
+    <button class="btn" type="submit">获取模拟签署码</button>
+    <p data-form-status aria-live="polite"></p>
+  </form>
+  <form method="post" class="stacked-form" data-api="/api/contracts/{{ contract.contract_id }}/sign">
+    <label for="sign-code">签署码</label>
+    <input id="sign-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+    <label><input type="checkbox" name="agreed_terms" value="true" required> 我已阅读并同意租赁条款</label>
+    <button class="btn btn-main" type="submit">确认模拟签署</button>
+    <p data-form-status aria-live="polite"></p>
+  </form>
+  <form method="post" data-api="/api/contracts/{{ contract.contract_id }}/return" data-confirm="确定退回这份合同？">
+    <button class="btn" type="submit">退回给房东</button>
+    <span data-form-status aria-live="polite"></span>
+  </form>
+</div>
+{% elif contract.status == 2 %}
+<p>签署时间 {{ contract.signed_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><a href="/api/contracts/{{ contract.contract_id }}/download">下载演示合同</a>
+  {% if role == 'tenant' %} · <a href="/bills.html">查看账单</a>{% endif %}</p>
+{% endif %}
+{% endblock %}

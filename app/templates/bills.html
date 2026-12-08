@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}我的账单{% endblock %}
+{% block content %}
+<h1>我的账单</h1>
+<p>待缴 {{ '%.2f'|format(unpaid) }} 元 · 已缴 {{ '%.2f'|format(paid) }} 元</p>
+{% if bills %}
+<div class="table-scroll"><table>
+  <thead><tr><th>房源与账期</th><th>类型</th><th>金额</th><th>应缴日期</th><th>状态与操作</th></tr></thead>
+  <tbody>
+  {% for bill in bills %}
+  <tr>
+    <td>{{ bill.title }}<br>{{ bill.bill_period }}</td>
+    <td>{{ '押金' if bill.bill_type == 'deposit' else '租金' }}</td>
+    <td>{{ bill.amount }} 元</td><td>{{ bill.due_date }}</td>
+    <td>
+      {% if bill.status == 0 %}
+      <p>{{ '逾期 ' ~ bill.overdue_days ~ ' 天' if bill.overdue_days else '待缴' }}</p>
+      <form method="post" data-api="/api/bills/pay">
+        <input name="bill_id" type="hidden" value="{{ bill.bill_id }}">
+        <label>支付方式 <select name="method"><option value="balance">模拟余额</option><option value="bank_card">模拟银行卡</option></select></label>
+        <button class="btn btn-main" type="submit">模拟支付</button>
+        <span data-form-status aria-live="polite"></span>
+      </form>
+      {% else %}
+      <p>已缴{% if bill.paid_at %} · {{ bill.paid_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}</p>
+      {% if bill.payment_no %}<p>模拟支付流水 {{ bill.payment_no }}</p>{% endif %}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p>暂无账单，合同签署后会自动生成。</p>{% endif %}
+{% endblock %}

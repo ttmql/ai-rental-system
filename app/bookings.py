@@ -83,7 +83,7 @@ def create_booking(tenant_id, booking):
     with engine.begin() as connection:
         tenant_exists = connection.execute(text("""
             SELECT user_id FROM sys_user
-            WHERE user_id = :tenant_id AND role_code = 'tenant' FOR SHARE
+            WHERE user_id = :tenant_id AND role_code = 'tenant' FOR NO KEY UPDATE
         """), {"tenant_id": tenant_id}).scalar_one_or_none()
         if tenant_exists is None:
             raise HTTPException(403, "仅租客账号可预约看房。")
@@ -118,3 +118,47 @@ def create_booking(tenant_id, booking):
         if record is None:
             raise HTTPException(409, "该房源的这个时段已被预约，请换一个时段。")
         return dict(record)
+
+
+def list_bookings(tenant_id):
+    with engine.connect() as connection:
+        rows = connection.execute(text("""
+            SELECT b.booking_id, b.house_id, h.title, b.booking_date, b.time_slot,
+                   b.contact_phone, b.status, b.cancel_at,
+                   (b.booking_date + b.time_slot > :now) AS upcoming
+            FROM viewing_booking b JOIN house h USING (house_id)
+            WHERE b.tenant_id = :tenant_id
+            ORDER BY b.booking_date DESC, b.time_slot DESC, b.booking_id DESC
+        """), {"tenant_id": tenant_id, "now": datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)})
+        return [dict(row) for row in rows.mappings()]
+
+
+def cancel_booking(tenant_id, booking_id):
+    params = {"tenant_id": tenant_id, "booking_id": booking_id}
+    with engine.begin() as connection:
+        connection.execute(text("""
+            SELECT user_id FROM sys_user WHERE user_id = :tenant_id FOR NO KEY UPDATE
+        """), params)
+        record = connection.execute(text("""
+            SELECT booking_date, time_slot, status FROM viewing_booking
+            WHERE booking_id = :booking_id AND tenant_id = :tenant_id FOR UPDATE
+        """), params).mappings().one_or_none()
+        if record is None:
+            raise HTTPException(404, "没有找到这条预约。")
+        if record["status"] != 1:
+            return record["status"]
+        now = datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)
+        time_left = datetime.combine(record["booking_date"], record["time_slot"]) - now
+        if time_left <= timedelta(0):
+            raise HTTPException(409, "看房时段已开始，无法取消。")
+        lead = connection.execute(text("""
+            SELECT COALESCE((SELECT param_value FROM system_parameter
+            WHERE param_code = 'CANCEL_LEAD_HOURS'), 2)
+        """)).scalar_one()
+        no_show = int(time_left < timedelta(hours=float(lead)))
+        status = 3 if no_show else 2
+        connection.execute(text("""
+            UPDATE viewing_booking SET status = :status, is_no_show = :no_show, cancel_at = :now
+            WHERE booking_id = :booking_id
+        """), {**params, "status": status, "no_show": no_show, "now": now})
+        return status

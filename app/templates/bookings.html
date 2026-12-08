@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}我的预约{% endblock %}
+{% block content %}
+<h1>我的看房预约</h1>
+{% if bookings %}
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>房源</th><th>看房时间</th><th>联系电话</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.title }}</td>
+        <td>{{ booking.booking_date }} {{ booking.time_slot.strftime('%H:%M') }}</td>
+        <td>{{ booking.contact_phone }}</td>
+        <td>{% if booking.status == 1 %}{{ '待看房' if booking.upcoming else '时段已结束' }}
+          {% elif booking.status == 2 %}已取消{% else %}已取消（计爽约）{% endif %}</td>
+        <td>
+          {% if booking.status == 1 and booking.upcoming %}
+          <form method="post" data-api="/api/bookings/{{ booking.booking_id }}/cancel"
+                data-confirm="确定取消这条预约？临近看房时间取消可能计为爽约。">
+            <button class="btn" type="submit">取消预约</button>
+            <span data-form-status aria-live="polite"></span>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p>暂无预约。<a href="/houses.html">去找房</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}管理后台{% endblock %}
+{% block content %}
+<h1>管理后台</h1>
+<h2>房源审核</h2>
+{% set status_labels = {0:'待审核',1:'已上架',2:'已下架',3:'已租出',4:'已驳回'} %}
+<div class="table-scroll"><table>
+  <thead><tr><th>房源</th><th>房东</th><th>月租</th><th>状态</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for house in houses %}
+    <tr>
+      <td>{{ house.title }}<br>{{ house.address }} · {{ house.room_type }}<br>{{ house.description }}</td>
+      <td>{{ house.landlord }}</td><td>{{ house.monthly_rent }} 元</td><td>{{ status_labels[house.status] }}</td>
+      <td>{% if house.status == 0 %}
+        <form method="post" data-api="/api/admin/houses/{{ house.house_id }}/audit">
+          <button class="btn btn-main" name="decision" value="approve" type="submit">通过</button>
+          <button class="btn" name="decision" value="reject" type="submit">驳回</button>
+          <span data-form-status aria-live="polite"></span>
+        </form>
+      {% endif %}</td>
+    </tr>
+  {% else %}<tr><td colspan="5">暂无房源。</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<h2>公告管理</h2>
+<form class="box entry-form" method="post" data-api="/api/admin/announcements">
+  <label>公告标题 <input name="title" maxlength="128" required></label>
+  <label>类别 <select name="category"><option>平台公告</option><option>看房通知</option><option>维护通知</option></select></label>
+  <label class="full-row">正文 <textarea name="content" rows="4" maxlength="3000" required></textarea></label>
+  <button class="btn" name="publish" value="false" type="submit">保存草稿</button>
+  <button class="btn btn-main" name="publish" value="true" type="submit">发布公告</button>
+  <p data-form-status class="full-row" aria-live="polite"></p>
+</form>
+{% for item in announcements %}
+<section class="box">
+  <h3>{{ item.title }} · {{ '已发布' if item.status == 1 else '草稿' }}</h3>
+  {% if item.status == 0 %}
+  <form method="post" data-api="/api/admin/announcements/{{ item.id }}/publish">
+    <button class="btn" type="submit">发布这则草稿</button>
+    <span data-form-status aria-live="polite"></span>
+  </form>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

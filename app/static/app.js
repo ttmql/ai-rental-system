@@ -5,22 +5,22 @@ class RequestError extends Error {
   }
 }
 
-async function request(url, options) {
+async function request(url, options, includeMessage = false) {
   const response = await fetch(url, options);
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const message = typeof payload.detail === "string" ? payload.detail : "请求失败，请检查输入后重试。";
     throw new RequestError(response.status, message);
   }
-  return payload.data;
+  return includeMessage ? payload : payload.data;
 }
 
-function post(url, data) {
+function post(url, data, includeMessage = false) {
   return request(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
-  });
+  }, includeMessage);
 }
 
 function element(tag, text, className) {
@@ -126,14 +126,13 @@ function setupList() {
     try {
       const data = await post("/api/ai/house-search", { message: new FormData(aiForm).get("message") });
       if (search !== currentSearch) return;
-      if (data.criteria) {
-        const { district, max_rent, rooms } = data.criteria;
-        const labels = [district, max_rent && `月租不超过 ${max_rent} 元`, rooms && `${rooms} 室`].filter(Boolean);
-        aiStatus.textContent = `识别条件：${labels.join("、")}。 ${data.message}`;
-        render(data.items);
-      } else {
-        aiStatus.textContent = data.message;
-      }
+      const lines = [];
+      if (data.applied_conditions.length) lines.push(`筛选条件为 ${data.applied_conditions.join("、")}。`);
+      if (data.unchecked_conditions.length) lines.push(`暂无法核实 ${data.unchecked_conditions.join("、")}。`);
+      lines.push(data.message);
+      aiStatus.textContent = lines.join(" ");
+      render(data.items);
+      if (!data.applied_conditions.length) status.textContent = "";
     } catch (error) {
       if (search === currentSearch) handleSessionError(aiStatus, error);
     } finally {
@@ -224,11 +223,80 @@ async function setupDetail() {
       }),
     );
     setupBooking(house);
+    setupFavorite(house);
     status.hidden = true;
     document.querySelector("#house-detail").hidden = false;
   } catch (error) {
     handleSessionError(status, error);
   }
+}
+
+function setupFavorite(house) {
+  const button = document.querySelector("#favorite-button");
+  if (!button) return;
+  const status = document.querySelector("#favorite-status");
+  let favorite = house.favorite;
+  button.textContent = favorite ? "取消收藏" : "收藏房源";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      const result = await post(`/api/houses/${house.house_id}/favorite`, { favorite: !favorite }, true);
+      favorite = result.data.favorite;
+      button.textContent = favorite ? "取消收藏" : "收藏房源";
+      status.textContent = result.message;
+    } catch (error) {
+      handleSessionError(status, error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+const flash = document.querySelector("#action-message");
+const currentLocation = window.location.pathname + window.location.search;
+const flashKey = `action:${currentLocation}`;
+const storedMessage = sessionStorage.getItem(flashKey);
+if (storedMessage) {
+  sessionStorage.removeItem(flashKey);
+  flash.textContent = storedMessage;
+  flash.hidden = false;
+}
+
+for (const form of document.querySelectorAll("form[data-api]")) {
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = form.querySelector("[data-form-status]");
+    const body = Object.fromEntries(new FormData(form, event.submitter));
+    for (const checkbox of form.querySelectorAll('input[type="checkbox"][name]')) {
+      body[checkbox.name] = checkbox.checked;
+    }
+    if ("confirm_password" in body) {
+      if (body.password !== body.confirm_password) {
+        status.textContent = "两次输入的密码不一致。";
+        form.elements.confirm_password.focus();
+        return;
+      }
+      delete body.confirm_password;
+    }
+    if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
+    const buttons = Array.from(form.querySelectorAll('button[type="submit"]'));
+    buttons.forEach(button => { button.disabled = true; });
+    status.textContent = "正在提交……";
+    try {
+      const result = await post(form.dataset.api, body, true);
+      if (form.dataset.output === "code") {
+        status.textContent = `模拟签署码 ${result.data.code}，五分钟内有效。`;
+        return;
+      }
+      const target = form.dataset.next || currentLocation;
+      sessionStorage.setItem(`action:${target}`, result.message);
+      window.location.assign(target);
+    } catch (error) {
+      handleSessionError(status, error);
+    } finally {
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  });
 }
 
 const logout = document.querySelector("#logout");

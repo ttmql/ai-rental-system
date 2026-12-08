@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}注册{% endblock %}
+{% block content %}
+<section class="box login-box">
+  <h1>注册租客账号</h1>
+  <form class="stacked-form" data-api="/api/auth/register" data-next="/login.html"
+        method="post" action="/api/auth/register">
+    <label for="real-name">姓名</label>
+    <input id="real-name" name="real_name" autocomplete="name" maxlength="32" required>
+    <label for="phone">手机号</label>
+    <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{11}"
+           autocomplete="username" maxlength="11" required>
+    <label for="password">密码（至少 8 位）</label>
+    <input id="password" name="password" type="password" minlength="8" maxlength="128"
+           autocomplete="new-password" required>
+    <label for="confirm-password">确认密码</label>
+    <input id="confirm-password" name="confirm_password" type="password" minlength="8" maxlength="128"
+           autocomplete="new-password" required>
+    <button class="btn btn-main" type="submit">注册</button>
+    <p data-form-status aria-live="polite"></p>
+  </form>
+  <a href="/login.html">返回登录</a>
+</section>
+{% endblock %}

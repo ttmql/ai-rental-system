@@ -15,13 +15,27 @@
       <a class="logo" href="/houses.html">安居租房系统</a>
       <nav aria-label="主导航">
         <a href="/houses.html">房源列表</a>
+        {% if role == 'tenant' %}
+        <a href="/bookings.html">我的预约</a>
+        <a href="/favorites.html">我的收藏</a>
+        <a href="/bills.html">我的账单</a>
+        {% elif role == 'landlord' %}
+        <a href="/landlord.html">发布房源</a>
+        {% elif role == 'admin' %}
+        <a href="/admin.html">管理后台</a>
+        {% endif %}
+        {% if role in ('tenant', 'landlord') %}<a href="/contracts.html">我的合同</a>{% endif %}
+        <a href="/announcements.html">公告</a>
         <span>{{ name }}</span>
         <button class="btn" id="logout" type="button">退出登录</button>
       </nav>
     </div>
   </header>
   {% endif %}
-  <main class="wrap">{% block content %}{% endblock %}</main>
+  <main class="wrap">
+    <p id="action-message" class="tip" aria-live="polite" hidden></p>
+    {% block content %}{% endblock %}
+  </main>
   <footer class="footer">软件工程综合实训 第6组 · 教学演示</footer>
 </body>
 </html>

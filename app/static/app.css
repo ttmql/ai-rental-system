@@ -24,9 +24,40 @@
   margin: 4rem auto 2rem;
 }
 
-#login-form {
+#login-form,
+.stacked-form,
+.entry-form {
   display: grid;
   gap: 0.6rem;
+}
+
+.entry-form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.entry-form label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.entry-form label:has(input[type="checkbox"]) {
+  display: block;
+}
+
+.entry-form .full-row {
+  grid-column: 1 / -1;
+}
+
+.entry-form button,
+.stacked-form button {
+  justify-self: start;
+}
+
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .filters input {
