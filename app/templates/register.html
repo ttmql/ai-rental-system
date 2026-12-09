@@ -1,7 +1,6 @@
-{% extends "base.html" %}
+{% extends "auth.html" %}
 {% block title %}注册{% endblock %}
-{% block content %}
-<section class="box login-box">
+{% block auth_content %}
   <h1>注册租客账号</h1>
   <form class="stacked-form" data-api="/api/auth/register" data-next="/login.html"
         method="post" action="/api/auth/register">
@@ -20,5 +19,4 @@
     <p data-form-status aria-live="polite"></p>
   </form>
   <a href="/login.html">返回登录</a>
-</section>
 {% endblock %}

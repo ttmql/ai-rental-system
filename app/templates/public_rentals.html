@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}杭州公租房档案{% endblock %}
+{% block page %}public-rentals{% endblock %}
+{% block content %}
+<p><a class="back-link" href="/houses.html">← 返回房源列表</a></p>
+<h1>杭州公租房档案</h1>
+<p>{{ snapshot.provider }} · {{ snapshot.batch }}实物配租 · 采集于 {{ snapshot.retrieved }}</p>
+<p>公开配租清单节选，供历史查询。当前房源、申请资格和选房安排以主管部门公布的信息为准。</p>
+<form class="box filters" method="get" aria-label="公租房档案筛选">
+  <label>区域
+    <select name="district">
+      <option value="">全部</option>
+      {% for district in districts %}
+      <option value="{{ district }}"{% if district == selected_district %} selected{% endif %}>{{ district }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>最高参考月租（元）
+    <input name="max_rent" type="number" inputmode="numeric" min="1" max="999999" step="1" value="{{ max_rent }}" placeholder="不限">
+  </label>
+  <div class="filter-actions">
+    <button class="btn btn-main" type="submit">搜索</button>
+    <a class="btn" href="/public-rentals.html">重置</a>
+  </div>
+</form>
+<div class="section-heading">
+  <h2>配租清单</h2>
+  <p>共 {{ records|length }} 条</p>
+</div>
+{% if records %}
+<div class="box table-scroll">
+  <table aria-label="公租房配租清单">
+    <thead><tr>
+      <th scope="col">小区或路段</th><th scope="col">区域</th><th scope="col">户型</th>
+      <th scope="col">建筑面积</th><th scope="col">租金标准</th><th scope="col">参考月租</th>
+    </tr></thead>
+    <tbody>
+    {% for record in records %}
+      <tr>
+        <th scope="row">{{ record.community }}</th><td>{{ record.district }}</td><td>{{ record.layout }}</td>
+        <td>{{ "%g"|format(record.area) }} ㎡</td><td>{{ "%g"|format(record.unit_rent) }} 元/㎡/月</td>
+        <td><strong>{{ "{:,.2f}".format(record.monthly_rent) }}</strong> 元/月</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="box">没有符合条件的记录。</p>
+{% endif %}
+<p>参考月租按清单中的建筑面积乘以租金标准计算。</p>
+<p>原始清单
+  {% for source in snapshot.sources %}<a href="{{ source.url }}">{{ source.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+{% endblock %}

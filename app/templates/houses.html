@@ -2,12 +2,39 @@
 {% block title %}房源列表{% endblock %}
 {% block page %}houses{% endblock %}
 {% block content %}
-<h1>房源列表</h1>
-<form id="filters" class="box filters">
+<section class="search-hero" aria-labelledby="search-heading">
+  <div class="search-hero-content">
+    <h1 id="search-heading">AI 找房</h1>
+    <form id="ai-search" class="hero-form" method="post">
+      <label for="ai-message">用一句话说出找房条件</label>
+      <div class="hero-input">
+        <input id="ai-message" name="message" maxlength="300"
+               placeholder="例如 广州天河区 2500 元以内，带电梯" required>
+        <button class="btn btn-main" type="submit">AI 搜索</button>
+      </div>
+    </form>
+    <p id="ai-status" aria-live="polite"></p>
+  </div>
+  <div class="hero-image">
+    <img src="/assets/images/gallery/standard/cover.jpg" alt="">
+    <span class="image-note">空间示意图</span>
+  </div>
+</section>
+<form id="filters" class="box filters" aria-label="房源筛选">
+  <label>城市
+    <select name="city">
+      <option value="">全部</option>
+      {% for key, (city, districts) in cities.items() %}<option value="{{ key }}">{{ city }}</option>{% endfor %}
+    </select>
+  </label>
   <label>区域
     <select name="district">
       <option value="">全部</option>
-      {% for district in districts %}<option>{{ district }}</option>{% endfor %}
+      {% for key, (city, districts) in cities.items() %}
+      <optgroup label="{{ city }}" data-city="{{ key }}">
+        {% for district in districts %}<option>{{ district }}</option>{% endfor %}
+      </optgroup>
+      {% endfor %}
     </select>
   </label>
   <label>租金
@@ -24,26 +51,19 @@
       <option value="1">1 室</option>
       <option value="2">2 室</option>
       <option value="3">3 室</option>
+      <option value="4">4 室</option>
     </select>
   </label>
-  <button class="btn btn-main" type="submit">搜索</button>
-  <button class="btn" type="reset">重置</button>
+  <div class="filter-actions">
+    <button class="btn btn-main" type="submit">搜索</button>
+    <button class="btn" type="reset">重置</button>
+  </div>
 </form>
-<details class="box">
-  <summary>AI 找房</summary>
-  <form id="ai-search" class="filters">
-    <label for="ai-message">用一句话说出找房条件</label>
-    <input id="ai-message" name="message" maxlength="300"
-           placeholder="例如 滨江区 60㎡以上，月租 3000 元以内，带电梯" required>
-    <button class="btn btn-main" type="submit">AI 搜索</button>
-  </form>
-  <p id="ai-status" aria-live="polite"></p>
-</details>
-<p id="list-status" aria-live="polite"></p>
-<div class="table-scroll">
-  <table>
-    <thead><tr><th scope="col">房源信息</th><th scope="col">月租</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
-    <tbody id="house-list"></tbody>
-  </table>
+<div class="section-heading">
+  <h2>房源列表</h2>
+  <div class="inline-actions">
+    <p id="list-status" aria-live="polite"></p>
+  </div>
 </div>
+<div id="house-list" class="house-grid"></div>
 {% endblock %}

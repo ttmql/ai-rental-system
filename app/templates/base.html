@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} - 安居租房系统</title>
-  <link rel="stylesheet" href="/prototype/style.css">
-  <link rel="stylesheet" href="/assets/app.css">
-  <script src="/assets/app.js" type="module"></script>
+  <link rel="stylesheet" href="{{ asset_urls['app.css'] }}">
+  <script src="{{ asset_urls['app.js'] }}" type="module"></script>
 </head>
 <body data-page="{% block page %}{% endblock %}">
   {% if name %}
   <header class="top">
     <div class="wrap app-nav">
-      <a class="logo" href="/houses.html">安居租房系统</a>
+      <a class="logo" href="/houses.html"><span class="brand-mark" aria-hidden="true">安</span> 安居租房</a>
       <nav aria-label="主导航">
         <a href="/houses.html">房源列表</a>
         {% if role == 'tenant' %}
@@ -26,9 +25,11 @@
         {% endif %}
         {% if role in ('tenant', 'landlord') %}<a href="/contracts.html">我的合同</a>{% endif %}
         <a href="/announcements.html">公告</a>
-        <span>{{ name }}</span>
-        <button class="btn" id="logout" type="button">退出登录</button>
       </nav>
+      <div class="nav-account">
+        <span>{{ name }}</span>
+        <button class="btn btn-small" id="logout" type="button">退出登录</button>
+      </div>
     </div>
   </header>
   {% endif %}

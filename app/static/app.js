@@ -45,6 +45,79 @@ function handleSessionError(node, error) {
 const number = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
 const rent = house => `${number.format(house.monthly_rent)} 元/月`;
 const statusName = house => house.status === 1 ? "可预约" : "已租出";
+const photoLabels = ["客厅", "卧室", "厨房"];
+const studioPhotoLabels = ["室内全景", "睡眠区", "厨房"];
+const photoNames = ["cover", "bedroom", "kitchen"];
+
+function photoSet(house) {
+  const monthlyRent = Number(house.monthly_rent);
+  const decoration = house.decoration.trim();
+  if (decoration.startsWith("毛坯")) return "unfinished";
+  if (house.room_type.startsWith("1室0厅")) return "studio";
+  if (house.room_type.startsWith("1室")) return "onebed";
+  if (decoration.startsWith("精") && monthlyRent >= 3600) return "premium";
+  if (monthlyRent >= 3400 && Number(house.area) >= 90) return "comfort";
+  if (monthlyRent >= 3300 || (decoration.startsWith("精") && monthlyRent >= 2500)) return "mid";
+  if (monthlyRent >= 3000) return "standard";
+  return Number(house.total_floors) <= 6 ? "basic" : "plain";
+}
+
+function photoSource(set, photo) {
+  return `/assets/images/gallery/${set}/${photo}.jpg`;
+}
+
+function setupPhotoGallery(house) {
+  const set = photoSet(house);
+  const labels = set === "studio" ? studioPhotoLabels : photoLabels;
+  renderGallery(house.title, photoNames.map((name, index) => ({
+    label: labels[index], url: photoSource(set, name),
+  })));
+}
+
+function renderGallery(title, photos) {
+  const photo = document.querySelector("#house-image");
+  const caption = document.querySelector("#house-image-caption");
+  const thumbnails = document.querySelector("#house-photo-thumbnails");
+  const error = document.querySelector("#project-photo-error");
+  const buttons = photos.map(({ label, url }, index) => {
+    const button = element("button", "", "gallery-thumbnail");
+    button.type = "button";
+    button.setAttribute("aria-controls", "house-image");
+    const image = new Image(1024, 512);
+    image.alt = "";
+    image.loading = "lazy";
+    image.src = url;
+    button.append(image, element("span", label));
+    button.addEventListener("click", () => selectPhoto(index));
+    return button;
+  });
+
+  function selectPhoto(index) {
+    const { label, url } = photos[index];
+    if (error) error.hidden = true;
+    photo.alt = `${title} · ${label}`;
+    photo.src = url;
+    caption.textContent = `${label} · ${index + 1} / ${photos.length}`;
+    buttons.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
+  }
+
+  thumbnails.replaceChildren(...buttons);
+  selectPhoto(0);
+}
+
+function setupExternalDetail() {
+  const picker = document.querySelector("#project-room-type");
+  const photo = document.querySelector("#house-image");
+  const error = document.querySelector("#project-photo-error");
+  const rooms = JSON.parse(document.querySelector("#project-room-data").textContent);
+  function showRoom() {
+    const room = rooms[Number(picker.value)];
+    renderGallery(room.name, room.photos);
+  }
+  photo.addEventListener("error", () => { error.hidden = false; });
+  picker.addEventListener("change", showRoom);
+  showRoom();
+}
 
 function setupLogin() {
   const form = document.querySelector("#login-form");
@@ -78,22 +151,44 @@ function setupList() {
   const rows = document.querySelector("#house-list");
   let currentSearch = 0;
 
-  function render(items) {
-    rows.replaceChildren(...items.map(house => {
-      const row = document.createElement("tr");
-      const info = element("td", "");
+  function render({ items, projects = [] }) {
+    rows.replaceChildren(...[...projects, ...items].map(house => {
+      const external = Boolean(house.project_id);
+      const card = element("article", "", "house-card");
+      const imageWrap = element("div", "", "card-image");
+      const image = new Image(1024, 512);
+      image.alt = "";
+      image.loading = "lazy";
+      image.src = external ? house.cover : photoSource(photoSet(house), photoNames[0]);
+      const state = element("span", external ? "官网公寓" : statusName(house), "status-pill");
+      if (!external && house.status !== 1) state.classList.add("status-muted");
+      imageWrap.append(image, state, element("span", external ? "房型展示图" : "示意图", "image-note"));
+
+      const info = element("div", "", "card-content");
+      const actions = element("div", "", "card-actions");
+      const detail = element("a", "查看详情", "card-link");
+      detail.href = external ? `/detail.html?project=${encodeURIComponent(house.project_id)}`
+        : `/detail.html?id=${encodeURIComponent(house.house_id)}`;
+      detail.setAttribute("aria-label", `查看详情 · ${house.title}`);
+      const price = element("strong", `¥${number.format(external ? house.rent_from : house.monthly_rent)}`, "price");
+      price.append(element("small", external ? "起 / 月" : "/ 月"));
+      actions.append(price, detail);
+      const area = external && house.area_min !== house.area_max
+        ? `${number.format(house.area_min)}–${number.format(house.area_max)}`
+        : number.format(external ? house.area_min : house.area);
       info.append(
-        element("strong", house.title),
-        element("div", `${house.district} · ${number.format(house.area)} ㎡ · ${house.orientation}`, "gray"),
+        element("h3", house.title),
+        element("p", external ? `${house.city}${house.district} · ${area} ㎡ · ${house.type_count} 个房型`
+          : `${house.district} · ${area} ㎡ · ${house.orientation}`, "card-meta"),
+        actions,
       );
-      const actions = element("td", "");
-      const detail = element("a", "查看详情");
-      detail.href = `/detail.html?id=${encodeURIComponent(house.house_id)}`;
-      actions.append(detail);
-      row.append(info, element("td", rent(house), "price"), element("td", statusName(house)), actions);
-      return row;
+      card.append(imageWrap, info);
+      return card;
     }));
-    status.textContent = items.length ? `共 ${items.length} 套房源` : "没有匹配的房源。";
+    status.textContent = [
+      projects.length && `${projects.length} 个官网公寓`,
+      items.length && `${items.length} 套站内房源`,
+    ].filter(Boolean).join(" · ") || "没有匹配的房源。";
   }
 
   async function filterList() {
@@ -107,7 +202,7 @@ function setupList() {
     aiStatus.textContent = "";
     try {
       const data = await request(`/api/houses?${query}`);
-      if (search === currentSearch) render(data.items);
+      if (search === currentSearch) render(data);
     } catch (error) {
       if (search === currentSearch) handleSessionError(status, error);
     }
@@ -117,7 +212,20 @@ function setupList() {
     event.preventDefault();
     filterList();
   });
-  filters.addEventListener("reset", () => setTimeout(filterList, 0));
+  function syncDistricts() {
+    const city = filters.elements.city.value;
+    const district = filters.elements.district;
+    for (const group of district.querySelectorAll("optgroup")) {
+      group.disabled = Boolean(city && city !== group.dataset.city);
+    }
+    if (district.selectedOptions[0]?.parentElement.disabled) district.value = "";
+  }
+
+  filters.elements.city.addEventListener("change", syncDistricts);
+  filters.addEventListener("reset", () => setTimeout(() => {
+    syncDistricts();
+    filterList();
+  }, 0));
   aiForm.addEventListener("submit", async event => {
     event.preventDefault();
     const search = ++currentSearch;
@@ -131,7 +239,7 @@ function setupList() {
       if (data.unchecked_conditions.length) lines.push(`暂无法核实 ${data.unchecked_conditions.join("、")}。`);
       lines.push(data.message);
       aiStatus.textContent = lines.join(" ");
-      render(data.items);
+      render(data);
       if (!data.applied_conditions.length) status.textContent = "";
     } catch (error) {
       if (search === currentSearch) handleSessionError(aiStatus, error);
@@ -142,6 +250,11 @@ function setupList() {
       aiButton.disabled = false;
     }
   });
+  const city = new URLSearchParams(window.location.search).get("city");
+  if ([...filters.elements.city.options].some(option => option.value === city)) {
+    filters.elements.city.value = city;
+  }
+  syncDistricts();
   filterList();
 }
 
@@ -206,8 +319,16 @@ async function setupDetail() {
     document.querySelector("#house-title").textContent = house.title;
     document.querySelector("#house-rent").textContent = rent(house);
     document.querySelector("#house-terms").textContent = house.payment_terms;
-    document.querySelector("#house-address").textContent = `${house.address} · ${statusName(house)}`;
-    document.querySelector("#house-facilities").textContent = house.facilities;
+    document.querySelector("#house-address").textContent = house.address;
+    const houseStatus = document.querySelector("#house-status");
+    houseStatus.textContent = statusName(house);
+    houseStatus.classList.toggle("status-muted", house.status !== 1);
+    setupPhotoGallery(house);
+    const facilities = house.facilities.split(/[、,，;]/).map(item => item.trim()).filter(Boolean);
+    document.querySelector("#house-facilities").replaceChildren(
+      ...facilities.map(item => element("span", item)),
+      ...(!facilities.length ? [element("p", "暂无配套信息")] : []),
+    );
     document.querySelector("#house-description").textContent = house.description;
     const facts = [
       ["户型", house.room_type], ["面积", `${number.format(house.area)} ㎡`],
@@ -254,6 +375,12 @@ function setupFavorite(house) {
 
 const flash = document.querySelector("#action-message");
 const currentLocation = window.location.pathname + window.location.search;
+for (const link of document.querySelectorAll(".app-nav nav a")) {
+  const currentPath = window.location.pathname;
+  const detailParent = currentPath === "/detail.html" && link.pathname === "/houses.html";
+  const contractParent = currentPath === "/contract.html" && link.pathname === "/contracts.html";
+  if (link.pathname === currentPath || detailParent || contractParent) link.setAttribute("aria-current", "page");
+}
 const flashKey = `action:${currentLocation}`;
 const storedMessage = sessionStorage.getItem(flashKey);
 if (storedMessage) {
@@ -313,5 +440,7 @@ if (logout) {
   });
 }
 
-const pages = { login: setupLogin, houses: setupList, detail: setupDetail };
+const pages = {
+  login: setupLogin, houses: setupList, detail: setupDetail, "external-detail": setupExternalDetail,
+};
 pages[document.body.dataset.page]?.();

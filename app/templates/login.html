@@ -1,9 +1,8 @@
-{% extends "base.html" %}
+{% extends "auth.html" %}
 {% block title %}登录{% endblock %}
 {% block page %}login{% endblock %}
-{% block content %}
-<section class="box login-box">
-  <h1>安居租房系统</h1>
+{% block auth_content %}
+  <h1>登录</h1>
   <form id="login-form" method="post" action="/api/auth/login">
     <label for="phone">手机号</label>
     <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{11}"
@@ -16,5 +15,4 @@
   </form>
   <p id="login-status" aria-live="polite"></p>
   <p>还没有账号？<a href="/register.html">注册租客账号</a></p>
-</section>
 {% endblock %}

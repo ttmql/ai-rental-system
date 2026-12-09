@@ -1,0 +1,297 @@
+{
+  "batch": "2026年第2期",
+  "retrieved": "2026-12-09",
+  "provider": "杭州市住房保障和房产管理局",
+  "sources": [
+    {
+      "label": "二人户配租房源清单",
+      "url": "https://fgj.hangzhou.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileName=%E9%99%84%E4%BB%B65.2026%E5%B9%B4%E7%AC%AC2%E6%9C%9F%E4%BA%8C%E4%BA%BA%E6%88%B7%E9%85%8D%E7%A7%9F%E6%88%BF%E6%BA%90%E6%B8%85%E5%8D%95.doc&fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6LP4URq3qMmU6tl7Mr1lbBQ8zMAAfVTJLjhQxHo%2BjGq%2BcjGo7owp%2BI9G0AbI3rfqM9Xdvfj64tWI9mmKFE44IsGggnekWRfIV7NC8bLKzvpu7FxafQitdW22f1DcudL7QkLNep9Fnso990NiGfuFY5o%3D"
+    },
+    {
+      "label": "三人及以上户配租房源清单",
+      "url": "https://fgj.hangzhou.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileName=%E9%99%84%E4%BB%B66.2026%E5%B9%B4%E7%AC%AC2%E6%9C%9F%E4%B8%89%E4%BA%BA%E5%8F%8A%E4%BB%A5%E4%B8%8A%E6%88%B7%E9%85%8D%E7%A7%9F%E6%88%BF%E6%BA%90%E6%B8%85%E5%8D%95.doc&fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6LP4URq3qMmU6tl7Mr1lbBRbSa9kIMso43sM%2BkTCTZsUyMEnxyC8ahQdmpRIVF%2FZvI9d4aLQn25I688WUXNpJP2ggnekWRfIV7NC8bLKzvpu7FxafQitdW22f1DcudL7QkLNep9Fnso990NiGfuFY5o%3D"
+    }
+  ],
+  "records": [
+    {
+      "district": "西湖区",
+      "community": "河畔水境人家",
+      "layout": "两居室",
+      "area": 50.95,
+      "unit_rent": 21.0,
+      "monthly_rent": 1069.95
+    },
+    {
+      "district": "西湖区",
+      "community": "蒋村西溪人家",
+      "layout": "两居室",
+      "area": 52.87,
+      "unit_rent": 16.0,
+      "monthly_rent": 845.92
+    },
+    {
+      "district": "西湖区",
+      "community": "茗春苑",
+      "layout": "两居室",
+      "area": 55.01,
+      "unit_rent": 12.0,
+      "monthly_rent": 660.12
+    },
+    {
+      "district": "西湖区",
+      "community": "溪悦云和园",
+      "layout": "两居室",
+      "area": 57.56,
+      "unit_rent": 12.0,
+      "monthly_rent": 690.72
+    },
+    {
+      "district": "西湖区",
+      "community": "学院华庭",
+      "layout": "两居室",
+      "area": 61.62,
+      "unit_rent": 27.0,
+      "monthly_rent": 1663.74
+    },
+    {
+      "district": "西湖区",
+      "community": "雨茗云舍",
+      "layout": "两居室",
+      "area": 55.07,
+      "unit_rent": 12.0,
+      "monthly_rent": 660.84
+    },
+    {
+      "district": "滨江区",
+      "community": "官河锦庭",
+      "layout": "一居室",
+      "area": 51.08,
+      "unit_rent": 12.0,
+      "monthly_rent": 612.96
+    },
+    {
+      "district": "滨江区",
+      "community": "清旷府",
+      "layout": "一居室",
+      "area": 56.7,
+      "unit_rent": 12.0,
+      "monthly_rent": 680.4
+    },
+    {
+      "district": "滨江区",
+      "community": "璞悦湾",
+      "layout": "两居室",
+      "area": 48.99,
+      "unit_rent": 16.0,
+      "monthly_rent": 783.84
+    },
+    {
+      "district": "滨江区",
+      "community": "清旷府",
+      "layout": "两居室",
+      "area": 68.63,
+      "unit_rent": 12.0,
+      "monthly_rent": 823.56
+    },
+    {
+      "district": "拱墅区",
+      "community": "都和轩",
+      "layout": "一居室",
+      "area": 56.1,
+      "unit_rent": 16.0,
+      "monthly_rent": 897.6
+    },
+    {
+      "district": "拱墅区",
+      "community": "风来旭和府",
+      "layout": "一居室",
+      "area": 54.24,
+      "unit_rent": 16.0,
+      "monthly_rent": 867.84
+    },
+    {
+      "district": "拱墅区",
+      "community": "和宁文华府",
+      "layout": "一居室",
+      "area": 51.95,
+      "unit_rent": 16.0,
+      "monthly_rent": 831.2
+    },
+    {
+      "district": "拱墅区",
+      "community": "康桥人家",
+      "layout": "一居室",
+      "area": 50.68,
+      "unit_rent": 12.0,
+      "monthly_rent": 608.16
+    },
+    {
+      "district": "拱墅区",
+      "community": "秋麓茗庭",
+      "layout": "一居室",
+      "area": 55.66,
+      "unit_rent": 21.0,
+      "monthly_rent": 1168.86
+    },
+    {
+      "district": "拱墅区",
+      "community": "山畔晟庭",
+      "layout": "一居室",
+      "area": 53.7,
+      "unit_rent": 12.0,
+      "monthly_rent": 644.4
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园春晓苑",
+      "layout": "一居室",
+      "area": 56.73,
+      "unit_rent": 10.5,
+      "monthly_rent": 595.67
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园秋韵苑",
+      "layout": "一居室",
+      "area": 55.73,
+      "unit_rent": 10.5,
+      "monthly_rent": 585.17
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园夏意苑",
+      "layout": "一居室",
+      "area": 56.13,
+      "unit_rent": 10.5,
+      "monthly_rent": 589.37
+    },
+    {
+      "district": "拱墅区",
+      "community": "云澜天第府",
+      "layout": "一居室",
+      "area": 54.52,
+      "unit_rent": 16.0,
+      "monthly_rent": 872.32
+    },
+    {
+      "district": "拱墅区",
+      "community": "滨萃悦府",
+      "layout": "两居室",
+      "area": 60.84,
+      "unit_rent": 16.0,
+      "monthly_rent": 973.44
+    },
+    {
+      "district": "拱墅区",
+      "community": "都和轩",
+      "layout": "两居室",
+      "area": 64.15,
+      "unit_rent": 16.0,
+      "monthly_rent": 1026.4
+    },
+    {
+      "district": "拱墅区",
+      "community": "都市水乡水碧苑",
+      "layout": "两居室",
+      "area": 67.81,
+      "unit_rent": 16.0,
+      "monthly_rent": 1084.96
+    },
+    {
+      "district": "拱墅区",
+      "community": "风来旭和府",
+      "layout": "两居室",
+      "area": 63.17,
+      "unit_rent": 16.0,
+      "monthly_rent": 1010.72
+    },
+    {
+      "district": "拱墅区",
+      "community": "景致公寓",
+      "layout": "两居室",
+      "area": 56.66,
+      "unit_rent": 16.0,
+      "monthly_rent": 906.56
+    },
+    {
+      "district": "拱墅区",
+      "community": "康晓人家",
+      "layout": "两居室",
+      "area": 49.28,
+      "unit_rent": 12.0,
+      "monthly_rent": 591.36
+    },
+    {
+      "district": "拱墅区",
+      "community": "萍水人家",
+      "layout": "两居室",
+      "area": 59.79,
+      "unit_rent": 21.0,
+      "monthly_rent": 1255.59
+    },
+    {
+      "district": "拱墅区",
+      "community": "晴翠雅居",
+      "layout": "两居室",
+      "area": 56.1,
+      "unit_rent": 16.0,
+      "monthly_rent": 897.6
+    },
+    {
+      "district": "拱墅区",
+      "community": "山畔晟庭",
+      "layout": "两居室",
+      "area": 67.94,
+      "unit_rent": 12.0,
+      "monthly_rent": 815.28
+    },
+    {
+      "district": "拱墅区",
+      "community": "绍兴新村",
+      "layout": "两居室",
+      "area": 49.63,
+      "unit_rent": 21.0,
+      "monthly_rent": 1042.23
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园春晓苑",
+      "layout": "两居室",
+      "area": 56.03,
+      "unit_rent": 10.5,
+      "monthly_rent": 588.32
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园秋韵苑",
+      "layout": "两居室",
+      "area": 54.68,
+      "unit_rent": 10.5,
+      "monthly_rent": 574.14
+    },
+    {
+      "district": "拱墅区",
+      "community": "田园夏意苑",
+      "layout": "两居室",
+      "area": 56.89,
+      "unit_rent": 10.5,
+      "monthly_rent": 597.35
+    },
+    {
+      "district": "拱墅区",
+      "community": "祥宁人家",
+      "layout": "两居室",
+      "area": 49.11,
+      "unit_rent": 16.0,
+      "monthly_rent": 785.76
+    },
+    {
+      "district": "拱墅区",
+      "community": "云澜天第府",
+      "layout": "两居室",
+      "area": 59.75,
+      "unit_rent": 16.0,
+      "monthly_rent": 956.0
+    }
+  ]
+}

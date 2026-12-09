@@ -2,27 +2,41 @@
 {% block title %}房源详情{% endblock %}
 {% block page %}detail{% endblock %}
 {% block content %}
-<p><a href="/houses.html">返回房源列表</a></p>
+<p><a class="back-link" href="/houses.html">← 返回房源列表</a></p>
 <p id="detail-status" aria-live="polite">正在读取房源……</p>
 <article id="house-detail" hidden>
-  <h1 id="house-title"></h1>
-  <p><strong class="price" id="house-rent"></strong> <span id="house-terms"></span></p>
-  <p id="house-address"></p>
-  {% if role == 'tenant' %}
-  <button class="btn" id="favorite-button" type="button">收藏房源</button>
-  <span id="favorite-status" aria-live="polite"></span>
-  {% endif %}
-  <h2>基本信息</h2>
-  <dl id="house-facts"></dl>
-  <h2>配套设施</h2>
-  <p id="house-facilities"></p>
-  <h2>房源描述</h2>
-  <p id="house-description"></p>
-  <section aria-labelledby="booking-heading">
-    <h2 id="booking-heading">预约看房</h2>
-    <div class="box">
+  <div class="detail-heading">
+    <div><h1 id="house-title"></h1><p id="house-address"></p></div>
+    <span id="house-status" class="status-pill"></span>
+  </div>
+  <div class="detail-layout">
+    <div>
+      <section class="detail-gallery" aria-labelledby="gallery-heading">
+        <div class="gallery-heading">
+          <h2 id="gallery-heading">室内图集</h2>
+          <span>AI 示意图</span>
+        </div>
+        <figure class="detail-image">
+          <img id="house-image" alt="" width="1024" height="512">
+          <figcaption id="house-image-caption" class="image-note" aria-live="polite"></figcaption>
+        </figure>
+        <div id="house-photo-thumbnails" class="gallery-thumbnails" role="group" aria-label="选择房间照片"></div>
+      </section>
+      <section class="box detail-information">
+        <h2>基本信息</h2>
+        <dl id="house-facts"></dl>
+        <h2>配套设施</h2>
+        <div id="house-facilities" class="facility-list"></div>
+        <h2>房源描述</h2>
+        <p id="house-description" class="preserve-lines"></p>
+      </section>
+    </div>
+    <aside class="box booking-panel" aria-labelledby="booking-heading">
+      <p class="booking-price"><strong class="price" id="house-rent"></strong></p>
+      <p class="booking-terms" id="house-terms"></p>
+      <h2 id="booking-heading">预约看房</h2>
       <p id="booking-help"></p>
-      <form id="booking-form" class="filters" hidden>
+      <form id="booking-form" class="stacked-form" method="post" hidden>
         <label>看房日期 <input name="booking_date" type="date" required aria-describedby="booking-help"></label>
         <label>看房时段 <select name="time_slot" required></select></label>
         <label>联系电话 <input name="contact_phone" type="tel" inputmode="numeric"
@@ -30,7 +44,11 @@
         <button class="btn btn-main" type="submit">提交预约</button>
       </form>
       <p id="booking-status" aria-live="polite"></p>
-    </div>
-  </section>
+      {% if role == 'tenant' %}
+      <button class="btn" id="favorite-button" type="button">收藏房源</button>
+      <span id="favorite-status" aria-live="polite"></span>
+      {% endif %}
+    </aside>
+  </div>
 </article>
 {% endblock %}

@@ -1,6 +1,8 @@
+import json
 import logging
 import os
 import secrets
+from hashlib import sha256
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, Response
@@ -12,16 +14,22 @@ from fastapi.templating import Jinja2Templates
 from itsdangerous import BadData, URLSafeTimedSerializer
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from . import leases, listings
+from . import external_houses, leases, listings
 from .ai import DISTRICTS, extract_intent
 from .auth import hash_password, verify_password
 from .bookings import BookingInput, booking_options, cancel_booking, create_booking, list_bookings
 from .db import ROOT_DIR, create_tenant, get_house, get_user, list_houses, search_available_houses
 
 app = FastAPI(title="安居租房系统")
-app.mount("/assets", StaticFiles(directory=ROOT_DIR / "app" / "static"), name="assets")
+STATIC_DIR = ROOT_DIR / "app" / "static"
+PUBLIC_RENTAL_SNAPSHOT = ROOT_DIR / "app" / "data" / "hangzhou_public_rentals.json"
+app.mount("/assets", StaticFiles(directory=STATIC_DIR), name="assets")
 app.mount("/prototype", StaticFiles(directory=ROOT_DIR / "prototype"), name="prototype")
 templates = Jinja2Templates(directory=ROOT_DIR / "app" / "templates")
+templates.env.globals["asset_urls"] = {
+    name: f"/assets/{name}?v={sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:16]}"
+    for name in ("app.css", "app.js")
+}
 logger = logging.getLogger(__name__)
 
 COOKIE_NAME = "rent_session"
@@ -103,10 +111,12 @@ def require_role(session, *roles):
     return session["user_id"]
 
 
-def render_page(request, name, session, **context):
-    return templates.TemplateResponse(request, name, {
-        "name": session["real_name"], "role": session["role_code"], **context,
-    })
+def render_page(request, name, session=None, **context):
+    if session:
+        context.update(name=session["real_name"], role=session["role_code"])
+    return templates.TemplateResponse(
+        request, name, context, headers={"Cache-Control": "no-cache"},
+    )
 
 
 @app.get("/", include_in_schema=False)
@@ -118,14 +128,14 @@ def home(request: Request):
 def login_page(request: Request):
     if read_session(request):
         return RedirectResponse("/houses.html")
-    return templates.TemplateResponse(request, "login.html")
+    return render_page(request, "login.html")
 
 
 @app.get("/register.html", include_in_schema=False)
 def register_page(request: Request):
     if read_session(request):
         return RedirectResponse("/houses.html")
-    return templates.TemplateResponse(request, "register.html")
+    return render_page(request, "register.html")
 
 
 @app.get("/houses.html", include_in_schema=False)
@@ -133,14 +143,43 @@ def houses_page(request: Request):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    return render_page(request, "houses.html", session, districts=DISTRICTS)
+    cities = {**external_houses.CITY_DISTRICTS, "hangzhou": ("杭州", DISTRICTS)}
+    return render_page(request, "houses.html", session, cities=cities)
 
 
-@app.get("/detail.html", include_in_schema=False)
-def house_page(request: Request):
+@app.get("/public-rentals.html", include_in_schema=False)
+def public_rentals_page(
+    request: Request,
+    district: Annotated[str, Query(max_length=16)] = "",
+    max_rent: Annotated[str, Query(pattern=r"^([1-9][0-9]{0,5})?$")] = "",
+):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
+    snapshot = json.loads(PUBLIC_RENTAL_SNAPSHOT.read_text(encoding="utf-8"))
+    budget = int(max_rent) if max_rent else None
+    records = [
+        record for record in snapshot["records"]
+        if (not district or record["district"] == district)
+        and (budget is None or record["monthly_rent"] <= budget)
+    ]
+    districts = list(dict.fromkeys(record["district"] for record in snapshot["records"]))
+    return render_page(
+        request, "public_rentals.html", session, snapshot=snapshot, records=records,
+        districts=districts, selected_district=district, max_rent=max_rent,
+    )
+
+
+@app.get("/detail.html", include_in_schema=False)
+def house_page(request: Request, project: Annotated[str | None, Query(pattern=r"^\d{1,19}$")] = None):
+    session = read_session(request)
+    if session is None:
+        return RedirectResponse("/login.html")
+    if project is not None:
+        item = external_houses.PROJECTS.get(project)
+        if item is None:
+            raise HTTPException(404, "没有找到这个公寓项目。")
+        return render_page(request, "external_detail.html", session, project=item)
     return render_page(request, "detail.html", session)
 
 
@@ -178,9 +217,13 @@ def houses(
     district: Annotated[str | None, Query(max_length=32)] = None,
     budget: Budget | None = None,
     rooms: Annotated[int | None, Query(ge=1, le=20)] = None,
+    city: Annotated[str | None, Query(max_length=24, pattern=r"^[a-z]+$")] = None,
 ):
-    items = list_houses(district=district, budget=budget, rooms=rooms)
-    return success({"items": items, "total": len(items)})
+    if city not in (None, "hangzhou") and city not in external_houses.CITY_DISTRICTS:
+        raise HTTPException(422, "没有找到该城市，请从下拉列表重新选择。")
+    items = list_houses(district=district, budget=budget, rooms=rooms) if city in (None, "hangzhou") else []
+    projects = external_houses.list_projects(district, budget, city) if city != "hangzhou" and not rooms else []
+    return success({"items": items, "total": len(items), "projects": projects})
 
 
 @app.get("/api/houses/{house_id}")
@@ -403,7 +446,12 @@ def ai_house_search(body: SearchInput):
         })
 
     items = search_available_houses(intent)
-    if items and intent.unhandled:
+    projects = external_houses.search_projects(intent)
+    if projects:
+        message = f"找到 {len(projects)} 个官网公寓项目，按公寓起租价筛选，具体房间和价格请到官网确认。"
+        if items:
+            message += f"另外找到 {len(items)} 套可预约房源。"
+    elif items and intent.unhandled:
         message = f"按可查询条件找到 {len(items)} 套可预约房源，其余条件请另行确认。"
     elif items:
         message = f"找到 {len(items)} 套可预约房源。"
@@ -411,6 +459,7 @@ def ai_house_search(body: SearchInput):
         message = "暂时没有房源同时符合这些筛选条件。"
     return success({
         "items": items,
+        "projects": projects,
         "criteria": intent.model_dump(mode="json", exclude_defaults=True),
         "applied_conditions": labels,
         "unchecked_conditions": intent.unhandled,

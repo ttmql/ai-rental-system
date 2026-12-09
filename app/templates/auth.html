@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-image">
+    <img src="/assets/images/gallery/standard/cover.jpg" alt="">
+    <span class="image-note">空间示意图</span>
+  </div>
+  <section class="login-box">
+    <div class="logo"><span class="brand-mark" aria-hidden="true">安</span> 安居租房</div>
+    {% block auth_content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

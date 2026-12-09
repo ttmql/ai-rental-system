@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block page %}external-detail{% endblock %}
+{% block content %}
+<p><a class="back-link" href="/houses.html?city={{ project.city_key }}">← 返回{{ project.city }}房源</a></p>
+<article>
+  <div class="detail-heading">
+    <div><h1>{{ project.title }}</h1><p id="house-address">{{ project.address }}</p></div>
+    <span class="status-pill">官网公寓</span>
+  </div>
+  <div class="detail-layout">
+    <div>
+      <section class="detail-gallery" aria-labelledby="gallery-heading">
+        <div class="gallery-heading">
+          <h2 id="gallery-heading">房型图集</h2>
+          <span>窝趣官网房型展示图</span>
+        </div>
+        <label class="room-type-picker">选择房型
+          <select id="project-room-type">
+            {% for room in project.room_types %}<option value="{{ loop.index0 }}">{{ room.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <figure class="detail-image">
+          <img id="house-image" alt="" width="1024" height="512">
+          <figcaption id="house-image-caption" class="image-note" aria-live="polite"></figcaption>
+        </figure>
+        <p id="project-photo-error" hidden>图片暂时无法加载，可以前往官网查看。</p>
+        <div id="house-photo-thumbnails" class="gallery-thumbnails project-thumbnails"
+             role="group" aria-label="选择房间照片"></div>
+        <script type="application/json" id="project-room-data">{{ project.room_types | tojson }}</script>
+      </section>
+      <section class="box detail-information">
+        <h2>公寓信息</h2>
+        <dl>
+          <div><dt>区域</dt><dd>{{ project.city }}市{{ project.district }}</dd></div>
+          <div><dt>使用面积{% if project.area_min != project.area_max %}范围{% endif %}</dt><dd>
+            {{ project.area_min }}{% if project.area_min != project.area_max %}–{{ project.area_max }}{% endif %} ㎡
+          </dd></div>
+          <div><dt>电梯</dt><dd>{{ "有" if project.has_elevator else "无" }}</dd></div>
+          <div><dt>房型数量</dt><dd>{{ project.room_types | length }} 种</dd></div>
+        </dl>
+        {% if project.features %}
+        <div class="facility-list">
+          {% for feature in project.features %}<span>{{ feature }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </section>
+    </div>
+    <aside class="box booking-panel">
+      <p class="booking-price"><strong class="price">¥{{ "{:,}".format(project.rent_from) }} 起 / 月</strong></p>
+      <p class="booking-terms">公寓起价，实际租金和空房以官网为准。</p>
+      <a class="btn btn-main" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">前往窝趣官网</a>
+      <p class="booking-terms project-source">资料采集于 {{ project.collected_on }}</p>
+    </aside>
+  </div>
+</article>
+{% endblock %}
