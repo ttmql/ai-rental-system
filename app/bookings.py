@@ -83,17 +83,19 @@ def create_booking(tenant_id, booking):
     with engine.begin() as connection:
         tenant_exists = connection.execute(text("""
             SELECT user_id FROM sys_user
-            WHERE user_id = :tenant_id AND role_code = 'tenant' FOR NO KEY UPDATE
+            WHERE user_id = :tenant_id AND role_code = 'user' FOR NO KEY UPDATE
         """), {"tenant_id": tenant_id}).scalar_one_or_none()
         if tenant_exists is None:
-            raise HTTPException(403, "仅租客账号可预约看房。")
+            raise HTTPException(403, "仅普通用户可预约看房。")
 
-        house_status = connection.execute(text("""
-            SELECT status FROM house WHERE house_id = :house_id FOR SHARE
-        """), {"house_id": booking.house_id}).scalar_one_or_none()
-        if house_status not in (1, 3):
+        house = connection.execute(text("""
+            SELECT status, landlord_id FROM house WHERE house_id = :house_id FOR SHARE
+        """), {"house_id": booking.house_id}).mappings().one_or_none()
+        if house is None or house["status"] not in (1, 3):
             raise HTTPException(404, "没有找到这套房源。")
-        if house_status == 3:
+        if house["landlord_id"] == tenant_id:
+            raise HTTPException(422, "不能预约自己发布的房源。")
+        if house["status"] == 3:
             raise HTTPException(409, "该房源已租出，暂不可预约。")
 
         now = datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)

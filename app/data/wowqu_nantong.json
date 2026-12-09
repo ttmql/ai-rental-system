@@ -1,0 +1,747 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "1982638448917352450",
+      "title": "窝趣南通贤安轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区南通市崇川区观音山街道胜利路7号贤安公寓",
+      "rent_from": 990,
+      "area_min": 55,
+      "area_max": 96.27,
+      "has_elevator": true,
+      "features": [
+        "独立卫生",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "轻奢套房（一房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/42e46b1feabb40e792be2920f9f159cb.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/c06ad6e927584376b24af1e6e760144d.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/bf7681f707a84d228b7a5a172acb3de8.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/68772f2cd557449792190011d5f355d8.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/591d827de1e54247b83409fd5af8d570.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调套房（一房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/1d3f7d249e2f4055b6539fbb4c1be1fb.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/d1063dd676764e42b1425f1a0705bb02.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/2f575be80bba40b49a06a7fd4e57d5d4.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/ef87e57d703b4edcab85fddea7f4989e.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢城景套房（两房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/213f41deba7444448b056f6a3c8b7223.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/a55d4f6b691d45c2881589ba4f2a2fa6.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/1871ede0f385416995f5c2f87ccb9599.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/3ea055ca5c814b178afc48d1cd86b216.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢三房一厅",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/35ab74a034454c448d18dd7548d21373.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/086914dcafcb4a18b6dc78b7103de5d7.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/888351dd97084d10916f9e3df25b0eb6.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/041fc1eff5de4f2b9527774c0d0a41ed.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpg/6468757eae1d42d6880eabd9fb79ee7d.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/41957585088b4de48271806b8837c305.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/c6110283731a48b7a928fefcc33270ae.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/jpg/2aae14682ca34a8c814a69fc172abec0.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/png/cdc4dbcca25f44869fffeafb18985c64.png"
+            }
+          ]
+        },
+        {
+          "name": "轻奢套房（两房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/JPG/1c7f7c8c0e69439d8a84f0a8bda57f5a.JPG"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/JPG/c615af502d4743258f545f31b398abed.JPG"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/JPG/03ffaaeb39dc496f8b5adf79cb94e700.JPG"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/JPG/f4429a59514947bd96a86ed864cc226b.JPG"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/JPG/d585f0bfe78f476590dc958fbe0ca46b.JPG"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/JPG/a60da540879c4071bbe99778f344e698.JPG"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/c9fb37e87a91457289b30bd8d5bd5b22.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1982638448917352450"
+    },
+    {
+      "project_id": "1962430743728566273",
+      "title": "窝趣南通惠泽苑轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区南通市崇川区天一惠泽苑1号楼",
+      "rent_from": 1170,
+      "area_min": 78.4,
+      "area_max": 91.27,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "轻奢城景套房（两房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/7c0fbbb6739e440ba47c48f9030c3b9e.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/fb9637e1feac4dd78d0433da02aa84fb.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/20830cca375840da9ac90120ed0edfc9.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpg/dbd28d7cf3da488b994b08f4549dd9ce.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/357a33e7b9c3442089ee9a84267e2d46.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/afa15f9b4a2245c3b9b05b1fda264598.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1962430743728566273"
+    },
+    {
+      "project_id": "1911602331400470529",
+      "title": "窝趣南通融悦华庭轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区江苏省南通市崇川区融悦华庭17号楼",
+      "rent_from": 1620,
+      "area_min": 85,
+      "area_max": 85,
+      "has_elevator": true,
+      "features": [
+        "独立卫生",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpeg/d451a74b998e41f58b602621d518beb0.jpeg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/9161582230e041dead2f1230ec3004a8.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/7dda4172f87743049774951c9305e529.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/4f84d7d37b6749bb89027272815270f1.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/50329ec8bab14c898dc200c2dedd3b92.jpg"
+            }
+          ]
+        },
+        {
+          "name": "马卡龙",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/6933169f7a4b42adbf49f20348dfaa81.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/1cef943c698e48b68b24a6af2aee12ad.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e5e5a2356f45433d9300dda9ac296cb2.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/743daf1ed9324600ab5439dcdd2a3d16.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/cf69f6cd41ef4ff4aa7912702ee614e9.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1911602331400470529"
+    },
+    {
+      "project_id": "1856679101311332353",
+      "title": "窝趣南通陈桥河口地铁站轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区陈桥街道集秀路128号A栋、B栋、D栋",
+      "rent_from": 810,
+      "area_min": 30,
+      "area_max": 106.68,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调大床房",
+          "photos": [
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/1c8f843e373f49aba1c04292cf8c2730.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/dcbf1509352c408e8ec62267b0aee8f3.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/1a7d22f6e8b645c0b21a47b501d67a51.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/jpg/42bc38ec6ceb422395b18c3e2deb069b.jpg"
+            }
+          ]
+        },
+        {
+          "name": "自由工业风",
+          "photos": [
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/8bc6d1a0ff124546b152fd792bb0bc76.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/896f86909dd34107bc582e48913b09d0.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/f140a2e4186f4340a1f6149b67f43030.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/8eaa5393f69743b1b964e1b5ffbbdb00.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢城景套房（一室一厅）",
+          "photos": [
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/73d549f384bd4f4c807a60e536daff90.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/fe05e199ded7495abdc002c51910b92c.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/ed70bad0408f4991affb94a86b3cf9e7.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/ab070f9e82194aa5b1c1777b1cadb7c0.jpg"
+            }
+          ]
+        },
+        {
+          "name": "行政城景双床房",
+          "photos": [
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/aa1c4e588bbc43ae8c77aa0ddfead3fb.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/6720ca571cd240c4a52bd422e4ddd641.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/19fd2c72c7444c10a9f57044d02651ea.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/882b3e7bb5bb4e8b8fac63d17cf87d2d.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1856679101311332353"
+    },
+    {
+      "project_id": "1856677741291483137",
+      "title": "窝趣南通园林佳苑轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区窝趣南通园林佳苑轻社区",
+      "rent_from": 790,
+      "area_min": 18.5,
+      "area_max": 40,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/68e3df2c5a824a62be3c7c3ac133fe5b.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/1b7f51c78dd7457e8ffdb3d84a9d6867.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/10eac6604ddb4cdeac7c6012f86d340f.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/14c8563bf263496fb5dcf163a1f642bb.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/bb10acf25277484f88f7abb03016aed0.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/e498bca4a37643f2bfb984664a85f229.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/25ca95fe9934429a8f859c86e8159651.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/8ef6791cae7c4a77ae02d43446a9f801.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/style/fcfc1eba5b684e31b27ad545fa5dc014.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/4e2cd58d343d4ee186daa64f5f6c7637.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/1571417d077748dd9b9c7573755745b4.jpg"
+            }
+          ]
+        },
+        {
+          "name": "和风日式风格",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/18384ed5dabf4f96bf488c22e88eb0a8.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/889dc4ff54b041c6a90ec21dd5845269.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/d25eec58a5194a3398806c6d845e997c.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/1fe6100d01a24eb19dcba40308395c3c.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/0959cea1c85948a6baa475f8faf79477.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e8e67461a2eb438d84bb586674d18e84.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/98c5be9364514f4a9c18615cda139c7e.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/f68a5c5f1b414752a3ae8af3c071d3fb.jpg"
+            }
+          ]
+        },
+        {
+          "name": "现代北欧风",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/21551691e8b84cddb5ad5fb12c632db9.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/0d9f6ff8cbca4f74a5f71781ab0d95a0.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/3e65e281903d42069015a3643228c18b.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/2e373e942cf14c73a1bfbea05f9e42b9.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/fa97093af36744af90a3120b23ef5f7a.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/12700f1ee58149cfa600bb79fc62d5b2.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/36d7be3fb3834e3bae5574e12e74b749.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/9366c138e0d84039937e6964924913d8.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/3f9618c7a88f48d79022e176ed48405c.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1856677741291483137"
+    },
+    {
+      "project_id": "1745028141193957377",
+      "title": "窝趣南通颐景苑轻社区",
+      "city": "南通",
+      "district": "崇川区",
+      "address": "江苏省南通市崇川区洪江路156号3、4、5层",
+      "rent_from": 1030,
+      "area_min": 21,
+      "area_max": 35,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e1761a54deb04fac89647daf11847a47.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/7ec68c2fe3204bd28ccee3c4cf8cbb15.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/1aec3edcb7d94af6a561567fb4bce1ed.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/3dc6e11eb8194a1f87cbf7a6ddfdf5ab.jpg"
+            }
+          ]
+        },
+        {
+          "name": "和风日式风格",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/7646fc5854704701965dc6e95ca535a8.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/2ac664039a2d4602ac07746b6a60d48b.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/9161200a9fda4976946b7b8c27ec151d.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/94040cab10e64e58a6ed18815871ef66.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1745028141193957377"
+    },
+    {
+      "project_id": "1524643123288408065",
+      "title": "窝趣南通福民景苑轻社区",
+      "city": "南通",
+      "district": "港闸区",
+      "address": "江苏省南通市港闸区龙潭路福民景苑28号楼",
+      "rent_from": 1270,
+      "area_min": 19,
+      "area_max": 58,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "和风日式风格",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/c96adca8d7464357b62a949b9b5ff0a7.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e844787c95a3481e993ae32519172736.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/style/77eb0609496349bd87e63d06573dd8a5.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/bf760aa0faa140d7adfb00c0ad779dac.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/01059e396cf245cf89b39c26beaf2a84.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/8034eb92149140228e89ddfe949be33e.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1524643123288408065"
+    },
+    {
+      "project_id": "1207245965698859010",
+      "title": "窝趣南通工农北路寓颜家公寓",
+      "city": "南通",
+      "district": "港闸区",
+      "address": "江苏省南通市港闸区工农北路60号南山国际尚品名邸14栋",
+      "rent_from": 1040,
+      "area_min": 51,
+      "area_max": 103,
+      "has_elevator": true,
+      "features": [
+        "复式",
+        "开放式厨房",
+        "独立卫生",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/85bc4bcc73774581b14b4ccfbb26fa54.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/01251a76be8c402a9817e06da54b1470.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/14342a393aa8451a885790925531f7a6.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpeg/a6b64420b4ff4db08af18a21b2c6d98d.jpeg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/09e373f471504482b5d2976f4a85b1f4.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/style/ea7dcb5ed04e4b4f8e90da73e947d247.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpeg/df1fb7d81edd4adc9dd520009178a277.jpeg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/jpeg/a1c51a0cdd5141aab7e8233e5b1364cf.jpeg"
+            }
+          ]
+        },
+        {
+          "name": "品味马卡龙",
+          "photos": [
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/jpeg/39302296f8454fd4bdc83422d493dee7.jpeg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpeg/d80c5c43759c49bea5653ede3df937cf.jpeg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/5cb64d3c8cdd4feeb7c4f984fb0ac9dd.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/b114b33576e942ed945aeb4bfeff5d16.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/04c28d101afa494ba7aec3cad91d499d.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpeg/e9bd22e64ff44b9880e20f75a83c7e1d.jpeg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/style/e1086605c09b49f0a447900112540d69.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/4b9817c87345440c902801c1bf51a00c.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1207245965698859010"
+    }
+  ]
+}

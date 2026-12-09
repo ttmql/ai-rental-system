@@ -1,0 +1,89 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "1343731022411976705",
+      "title": "窝趣昆明融创海屯路地铁站公寓",
+      "city": "昆明",
+      "district": "五华区",
+      "address": "云南省昆明市五华区海屯路融创海豚湾一期3栋",
+      "rent_from": 1440,
+      "area_min": 41,
+      "area_max": 51.23,
+      "has_elevator": true,
+      "features": [
+        "复式",
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "Loft",
+          "photos": [
+            {
+              "label": "房型展示",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/716994dd4c994df082719392eeedb08c.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/395124fca25345e995afee6c812471a5.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/38be00b679784cb9a0daed0f15a5040c.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/5ed1cec9ec23478a8a4ff3e9c7df040f.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/bcc1bf26f286473f9edb6fa3884b928a.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/b127bb8ffeaa4096a3a72f6910b86ee3.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/a3a76230e08643c495e61f567ff67c86.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调复式房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/391c9cb676cf498180b69e3e7601ef4d.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/72760b3a4bd5441b8923006d08510a03.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpg/a5e33a8d3bd74e55a5971aecabea45e8.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/5a9f5e382f924aa3aa9d6421f4fcbb00.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/0ac5a33091e4408d96e533cdd8b2dfd2.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/cae8bed00a63481db451402c86a5f311.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1343731022411976705"
+    }
+  ]
+}

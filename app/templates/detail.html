@@ -14,7 +14,7 @@
       <section class="detail-gallery" aria-labelledby="gallery-heading">
         <div class="gallery-heading">
           <h2 id="gallery-heading">室内图集</h2>
-          <span>AI 示意图</span>
+          <span id="gallery-source">AI 示意图</span>
         </div>
         <figure class="detail-image">
           <img id="house-image" alt="" width="1024" height="512">
@@ -44,7 +44,7 @@
         <button class="btn btn-main" type="submit">提交预约</button>
       </form>
       <p id="booking-status" aria-live="polite"></p>
-      {% if role == 'tenant' %}
+      {% if role == 'user' %}
       <button class="btn" id="favorite-button" type="button">收藏房源</button>
       <span id="favorite-status" aria-live="polite"></span>
       {% endif %}

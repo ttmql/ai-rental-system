@@ -2,7 +2,7 @@
 {% block title %}我的合同{% endblock %}
 {% block content %}
 <h1>我的合同</h1>
-{% if role == 'landlord' and approved_houses %}
+{% if approved_houses %}
 <h2>发起签约</h2>
 <form class="box entry-form" method="post" data-api="/api/contracts">
   <label>已上架房源 <select name="house_id">

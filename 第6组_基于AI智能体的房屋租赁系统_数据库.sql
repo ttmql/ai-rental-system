@@ -34,7 +34,7 @@ CREATE TABLE "sys_user" (
   "remember_expires_at" timestamp,
   "created_at" timestamp not null default NOW(),
   PRIMARY KEY ("user_id"),
-  CHECK (role_code IN ('tenant','landlord','agent','admin')),
+  CHECK (role_code IN ('user','agent','admin')),
   CHECK (agent_score BETWEEN 0 AND 5),
   CHECK (agent_review_count >= 0)
 );
@@ -43,7 +43,7 @@ COMMENT ON COLUMN "sys_user"."user_id" IS '用户编号';
 COMMENT ON COLUMN "sys_user"."phone" IS '登录手机号、经纪人电话';
 COMMENT ON COLUMN "sys_user"."password_hash" IS '加盐密码哈希，禁止保存明文密码';
 COMMENT ON COLUMN "sys_user"."real_name" IS '用户姓名，用于显示房东、承租方、经纪人';
-COMMENT ON COLUMN "sys_user"."role_code" IS '用户身份';
+COMMENT ON COLUMN "sys_user"."role_code" IS '账号身份。user 为普通用户，agent 为预留经纪人，admin 为管理员。';
 COMMENT ON COLUMN "sys_user"."agent_score" IS '经纪人评分，如4.9分';
 COMMENT ON COLUMN "sys_user"."agent_review_count" IS '经纪人评价数量，如132条';
 COMMENT ON COLUMN "sys_user"."remember_token_hash" IS '记住我的登录令牌摘要';
@@ -119,6 +119,7 @@ CREATE TABLE "house_media" (
   "file_url" varchar(255) not null,
   "is_cover" smallint not null default 0,
   "sort_no" smallint not null default 0,
+  "category" varchar(16),
   PRIMARY KEY ("media_id"),
   CHECK (is_cover IN (0,1)),
   CHECK (sort_no >= 0)
@@ -128,6 +129,7 @@ COMMENT ON COLUMN "house_media"."media_id" IS '图片编号';
 COMMENT ON COLUMN "house_media"."house_id" IS '所属房源';
 COMMENT ON COLUMN "house_media"."file_url" IS '房源实拍图片地址';
 COMMENT ON COLUMN "house_media"."is_cover" IS '是否列表封面图';
+COMMENT ON COLUMN "house_media"."category" IS '照片空间分类，可为空';
 COMMENT ON COLUMN "house_media"."sort_no" IS '相册图片排序';
 
 -- ----------------------------

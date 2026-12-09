@@ -67,6 +67,14 @@ function photoSource(set, photo) {
 }
 
 function setupPhotoGallery(house) {
+  if (house.photos?.length) {
+    document.querySelector("#gallery-source").textContent = "发布者上传";
+    renderGallery(house.title, house.photos.map((url, index) => {
+      const category = house.photo_categories?.[url];
+      return { label: category || (index === 0 ? "封面" : `照片 ${index + 1}`), url };
+    }));
+    return;
+  }
   const set = photoSet(house);
   const labels = set === "studio" ? studioPhotoLabels : photoLabels;
   renderGallery(house.title, photoNames.map((name, index) => ({
@@ -147,22 +155,36 @@ function setupList() {
   const aiForm = document.querySelector("#ai-search");
   const aiButton = aiForm.querySelector("button");
   const aiStatus = document.querySelector("#ai-status");
+  const aiRecommendation = document.querySelector("#ai-recommendation");
+  const aiTools = document.querySelector("#ai-tools");
+  const aiSteps = document.querySelector("#ai-tool-steps");
   const status = document.querySelector("#list-status");
   const rows = document.querySelector("#house-list");
   let currentSearch = 0;
 
+  function renderAgent(recommendation = "", trace = []) {
+    aiRecommendation.textContent = recommendation;
+    aiRecommendation.hidden = !recommendation;
+    aiTools.hidden = !trace.length;
+    aiTools.open = Boolean(trace.length);
+    aiSteps.replaceChildren(...trace.map(step =>
+      element("li", `${step.title} · ${step.input}。 ${step.result}`)
+    ));
+  }
+
   function render({ items, projects = [] }) {
-    rows.replaceChildren(...[...projects, ...items].map(house => {
+    rows.replaceChildren(...[...items, ...projects].map(house => {
       const external = Boolean(house.project_id);
       const card = element("article", "", "house-card");
       const imageWrap = element("div", "", "card-image");
       const image = new Image(1024, 512);
       image.alt = "";
       image.loading = "lazy";
-      image.src = external ? house.cover : photoSource(photoSet(house), photoNames[0]);
-      const state = element("span", external ? "官网公寓" : statusName(house), "status-pill");
+      image.src = house.cover || photoSource(photoSet(house), photoNames[0]);
+      const state = element("span", external ? "官网公寓" : house.status === 1 ? "站内可预约" : statusName(house), "status-pill");
       if (!external && house.status !== 1) state.classList.add("status-muted");
-      imageWrap.append(image, state, element("span", external ? "房型展示图" : "示意图", "image-note"));
+      const imageLabel = external ? "房型展示图" : house.cover ? "发布者上传" : "示意图";
+      imageWrap.append(image, state, element("span", imageLabel, "image-note"));
 
       const info = element("div", "", "card-content");
       const actions = element("div", "", "card-actions");
@@ -200,6 +222,7 @@ function setupList() {
     rows.replaceChildren();
     status.textContent = "正在查询房源……";
     aiStatus.textContent = "";
+    renderAgent();
     try {
       const data = await request(`/api/houses?${query}`);
       if (search === currentSearch) render(data);
@@ -231,6 +254,7 @@ function setupList() {
     const search = ++currentSearch;
     aiButton.disabled = true;
     aiStatus.textContent = "正在解析找房条件……";
+    renderAgent();
     try {
       const data = await post("/api/ai/house-search", { message: new FormData(aiForm).get("message") });
       if (search !== currentSearch) return;
@@ -239,6 +263,7 @@ function setupList() {
       if (data.unchecked_conditions.length) lines.push(`暂无法核实 ${data.unchecked_conditions.join("、")}。`);
       lines.push(data.message);
       aiStatus.textContent = lines.join(" ");
+      renderAgent(data.recommendation, data.tool_trace);
       render(data);
       if (!data.applied_conditions.length) status.textContent = "";
     } catch (error) {
@@ -263,7 +288,7 @@ function setupBooking(house) {
   const help = document.querySelector("#booking-help");
   const options = house.booking_options;
   if (!options) {
-    help.textContent = house.status === 3 ? "该房源已租出，暂不可预约。" : "请用租客账号预约看房。";
+    help.textContent = house.is_owner ? "这是你发布的房源。" : house.status === 3 ? "该房源已租出，暂不可预约。" : "请用普通用户账号预约看房。";
     return;
   }
 
@@ -389,11 +414,38 @@ if (storedMessage) {
   flash.hidden = false;
 }
 
+function setupUploadPreviews(input) {
+  const container = document.querySelector("#upload-photo-list");
+  const template = document.querySelector("#upload-photo-template");
+  let previewUrls = [];
+  input.addEventListener("change", () => {
+    previewUrls.forEach(url => URL.revokeObjectURL(url));
+    previewUrls = [];
+    container.replaceChildren();
+    const files = Array.from(input.files);
+    container.hidden = files.length === 0 || files.length > 8;
+    if (container.hidden) return;
+    files.forEach((file, index) => {
+      const preview = template.content.cloneNode(true);
+      const image = preview.querySelector("img");
+      if (file.size <= 5 * 1024 * 1024) {
+        image.src = URL.createObjectURL(file);
+        previewUrls.push(image.src);
+      }
+      preview.querySelector("span").textContent = index === 0 ? "第 1 张（封面）" : `第 ${index + 1} 张`;
+      container.append(preview);
+    });
+  });
+}
+
 for (const form of document.querySelectorAll("form[data-api]")) {
+  if (form.elements.photos) setupUploadPreviews(form.elements.photos);
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const status = form.querySelector("[data-form-status]");
     const body = Object.fromEntries(new FormData(form, event.submitter));
+    const photos = Array.from(form.elements.photos?.files || []);
+    delete body.photos;
     for (const checkbox of form.querySelectorAll('input[type="checkbox"][name]')) {
       body[checkbox.name] = checkbox.checked;
     }
@@ -406,11 +458,26 @@ for (const form of document.querySelectorAll("form[data-api]")) {
       delete body.confirm_password;
     }
     if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) return;
+    if (photos.length > 8 || photos.some(photo => photo.size > 5 * 1024 * 1024)) {
+      status.textContent = "最多上传 8 张照片，每张不超过 5 MB。";
+      return;
+    }
     const buttons = Array.from(form.querySelectorAll('button[type="submit"]'));
     buttons.forEach(button => { button.disabled = true; });
     status.textContent = "正在提交……";
     try {
-      const result = await post(form.dataset.api, body, true);
+      let result;
+      if (photos.length) {
+        const upload = new FormData();
+        upload.set("listing", JSON.stringify(body));
+        photos.forEach(photo => upload.append("photos", photo));
+        form.querySelectorAll("#upload-photo-list select").forEach(select => {
+          upload.append("photo_categories", select.value);
+        });
+        result = await request(form.dataset.photoApi, { method: "POST", body: upload }, true);
+      } else {
+        result = await post(form.dataset.api, body, true);
+      }
       if (form.dataset.output === "code") {
         status.textContent = `模拟签署码 ${result.data.code}，五分钟内有效。`;
         return;

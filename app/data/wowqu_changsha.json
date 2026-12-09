@@ -1,0 +1,805 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "2061447086492393474",
+      "title": "窝趣长沙步步高梅溪新天地轻社区二店公寓",
+      "city": "长沙",
+      "district": "岳麓区",
+      "address": "湖南省长沙市岳麓区安厦路11号创美大厦1栋 6-10 层",
+      "rent_from": 960,
+      "area_min": 30,
+      "area_max": 45,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/28f372cd8665488a94bb57222bbd475e.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/3d9e530299084eee906c32f17e23ed7c.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpg/dba0075e25504820b0ab8ae1c9408eb9.jpg"
+            }
+          ]
+        },
+        {
+          "name": "现代北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/44241719ebd24703bd6c72c0e9325fe2.png"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/png/8fae8cad564b49ea985fab4f84386ef2.png"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/7fd4dd5314cb41c6992c24be04058ab7.png"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/3c216eba89964c45b4721e033e664f77.png"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/png/0ba947dbb6904c298c42fd49f90093af.png"
+            }
+          ]
+        },
+        {
+          "name": "时尚北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/d72e6c544a684388855b8fc106fd1faa.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/b04e98085a9c489bae0b68b5122ffd4b.png"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/png/3c45b1f9dd004913b1872bc8b86a05f6.png"
+            }
+          ]
+        },
+        {
+          "name": "雅居北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/196d27dfaf4148d5b425bbe684b37e79.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/7878e44550b546cc91cfd3d0b2d62b76.png"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/png/9c4811313b8b4c95827d65dca2355a7f.png"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=2061447086492393474"
+    },
+    {
+      "project_id": "2036275777144299521",
+      "title": "窝趣长沙百联(空港)奥莱国际社区",
+      "city": "长沙",
+      "district": "长沙县",
+      "address": "湖南省长沙市长沙县人民东路和黄金大道交界 百联空港八号 1栋A1-A2单元",
+      "rent_from": 1170,
+      "area_min": 27.58,
+      "area_max": 58.39,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "二房一厅",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/5d46341949d44475b08138e82082c05b.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/6d96f6dd675e44b8b8ee481567fc3df2.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/388b6619b47b4d60b639e9cee3ca0046.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/1aece1f1c6a640329bdbe8ea44fa1d77.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/8e4275d546d448d281f75ecb6b0f91cf.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/jpg/04c860a5d1ec4a68a7ef409482d95f6e.jpg"
+            }
+          ]
+        },
+        {
+          "name": "简约风大开间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/06f52a5573274383b03974db4c696faa.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/0cbf174a2fce4e28b700e36fb6db31bc.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpg/1b15253025084e2b934f6f0d295f5264.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/744c79ec5d5b40bc848ebac158fd8f1e.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/jpg/90f2fcaa455d433baa44d31182e37bc3.jpg"
+            }
+          ]
+        },
+        {
+          "name": "一米阳光房",
+          "photos": [
+            {
+              "label": "样板间",
+              "url": "https://upload.wowqu.cn/png/164816dcbcb44c8ca55ecc2c1ff9c6ee.png"
+            },
+            {
+              "label": "样板间",
+              "url": "https://upload.wowqu.cn/png/1d359960a96246f7a4cf470477dabcc8.png"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/png/926ef07f5a4649df9ccd4d5e5f1681eb.png"
+            }
+          ]
+        },
+        {
+          "name": "格调套房（一房一厅）",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/f8f487b3a3894d54b0a967f554faf4bf.png"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/21b9c49c26324717a54dee84af8d531e.png"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/png/0179e702db474b32a71d244f2abd6e2c.png"
+            }
+          ]
+        },
+        {
+          "name": "品味大单间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/90252c6c3cbf4b8cb37220efe3df1974.png"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/png/2450a6aa6e204d929e78463909d9d5ae.png"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/3cdee9eab23d4522b846f4f0ffee33c2.png"
+            }
+          ]
+        },
+        {
+          "name": "迷你阳光房",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/2d59be47b9a345a7abdbe1d9159c517a.png"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/449cd461b7ab4861a5066c029f7cbe25.png"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/png/28afa860c93344f7949d151029ac9c5b.png"
+            }
+          ]
+        },
+        {
+          "name": "品味马卡龙",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/137c9a5dee794d5ebe1e4c1b89143eaa.png"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/png/7232e89327b54206a36ce98d30fada13.png"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/png/390f23433dcb47c6918feedb77a08f4c.png"
+            }
+          ]
+        },
+        {
+          "name": "双人间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/c6d0c85d9e8b4bba80eec18b7922489a.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/3ecab634c01d4e1886711c1cfaaffee3.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/207d8ad9f36c41268cae4d650ffdfc3e.jpg"
+            }
+          ]
+        },
+        {
+          "name": "四人间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/dda2f1f4f35740d682a8f30b86e16046.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/2cb3882d188b4072a2c4f371ae914a0c.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/44c0e4f6b47e423c871822c699ca8677.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/fcebded4f8fc44058d63e4ba6d104b99.jpg"
+            }
+          ]
+        },
+        {
+          "name": "六人间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/5d576ea1da8c4a66bb2aa6927813cfa1.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/c51a8277b57547eba23e924715b3e54d.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/c0d7c1b633a24f4f9dfcbba4fc0d1d8b.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/jpg/6ffad776573a45309837c1bb8b8be3f8.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=2036275777144299521"
+    },
+    {
+      "project_id": "1890211717429915650",
+      "title": "窝趣长沙步步高梅溪新天地轻社区",
+      "city": "长沙",
+      "district": "岳麓区",
+      "address": "湖南省长沙市岳麓区湖南省长沙市岳麓区安厦路11号创美大厦1栋15-23层",
+      "rent_from": 1250,
+      "area_min": 30,
+      "area_max": 45,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "现代北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/8863d4250e3640b29df41a67620c8d4e.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/7894123f3b6046e58466c1585ae9554f.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/8fb8072507f445b299768dbfccbdf12d.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/dfdc923c0b5e4682b17707e8ea56dcb2.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/d7e1c11fdba048379e3aa2d84c767884.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/c998c881625c40adb874d5b88e2424ba.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/3e64b7a84b3545df9dc097fa69502de8.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/0eaa117b1cf54d55827db344a0b6fb6f.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/94f818f3471644398d53df32635f5991.jpg"
+            }
+          ]
+        },
+        {
+          "name": "雅居北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/0ab04bbfbdb449419a1de1e7b1e2d5d5.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e08498e838a549a3b569738928bc5372.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/0a7c4ccdd0684b2daef6c217d29484e4.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/cacd65b6a6714bf891db869935b566da.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/cb51364af55543fcbbca4dcc261214ec.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/72380d0c60464d119c8240bf735c2220.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/05a0e203264c4af8b11fdfc3a14cd4e3.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/fdc45cd6a21d49fa8a3187fd55313dc9.jpg"
+            }
+          ]
+        },
+        {
+          "name": "时尚北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/4117687cafb5440fb7eabbd5dcafb383.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/935cc6d2de634301aa1ced54f10669c1.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/098bc4db295840dca1904a1d40cb8dbb.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/8527bf71fbff40a3bd4d6a0156f864db.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调北欧风",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e53547f1e98e472a8a11edf11d0e77a5.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/59eb20a941554f939e97d2c60caba380.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/df253b36d4364b31909e09ccf3b6c0a1.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/87d297ad6ed84b73b31a01332d661fd9.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/409d6fa2c81748ac914f4bb5a1a078b7.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/064c91ba94b94b3fa5c3aff01e8beb52.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/9028aafba5f04d86adb766750e1fd511.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1890211717429915650"
+    },
+    {
+      "project_id": "1763089419898691585",
+      "title": "窝趣长沙尖山湖公寓",
+      "city": "长沙",
+      "district": "岳麓区",
+      "address": "湖南省长沙市岳麓区清控湖山雅居14#21#23#",
+      "rent_from": 940,
+      "area_min": 27.57,
+      "area_max": 56.92,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "小单间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/edca20ef1cd9422c8a88899f75b51c25.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/7cda8fe8e839448db21c21bf7001f112.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/style/fbe75110fe954e98adcf7ac90b68fd39.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/aa17c777fefc41f9b746ccfd4c303c50.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/d0f5ffd3247d4f2d8d93fe818be22c26.jpg"
+            }
+          ]
+        },
+        {
+          "name": "单间",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/c07b39f251594fdfab45b310ecc40b8a.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/84bdc46f8f554b6681dd9613cacbc6b9.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/143b67a88b27448a9f18f06ca28f963a.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/f23c1d9499914f3f9c07142e07da2e66.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/1eefdf2d34b741789880b57a716209d4.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢景观大床房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/5fd1b32e331a409ca0282cead29cb299.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/ec66b06d6cf34b2db11dbf605769d762.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/e73d0e49825748bfba85e5c8a402c1a7.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/style/21508fdf1a92431dafb4f8f32da5e930.jpg"
+            },
+            {
+              "label": "阳台",
+              "url": "https://upload.wowqu.cn/style/48d43963434b461ead63c97c136cd618.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/1c2a75a9dd2c4931ae6fa714cf0f734b.jpg"
+            }
+          ]
+        },
+        {
+          "name": "一房一厅",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/21eef91fce9648a9aa87eb43598b3e8a.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/8c007ccd639a498a9d43ef8e00eddf10.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/32f9a2d5bef047f7b6c8e80684ff092f.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/d7467a3ffe8e44d9bbabd7c4a803ced4.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/eb4639351842495f9902052f1d654b5c.jpg"
+            }
+          ]
+        },
+        {
+          "name": "两房一厅",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/9ff51aa8902941e097243a532bc1a985.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/4df888b996b342a39bc657c05357386e.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/cf42e8110c394c9591a53174a91d3da9.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/style/425801f22b7d4f4ea53b022f6d4e8289.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/style/86539155e7d14ca9a17dc174778b480a.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/ea61549b8b0a4c588b49eb4eec69aceb.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1763089419898691585"
+    },
+    {
+      "project_id": "1533626117298290690",
+      "title": "窝趣长沙湘江科创园轻社区",
+      "city": "长沙",
+      "district": "岳麓区",
+      "address": "湖南省长沙市岳麓区湘江科创园一期",
+      "rent_from": 1300,
+      "area_min": 24.9,
+      "area_max": 38,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/71f35ddc0b1f44f58729239056ffb4ab.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/6fc270b3e4444aaf80ce12d77fb5698e.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/style/a33efd8dcc0e462fa56112132a718a76.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/69b8143559d2461ea6ca7378f7658cc1.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/cb81a2463c6040aaa861fe29c426528d.jpg"
+            }
+          ]
+        },
+        {
+          "name": "现代北欧风",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/59c55c127a134092b38351745c0ebb66.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/89b73350b82043c2ba0bba8cede9370e.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/85dc19d9e25f409ba08531bfdde1303c.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/8865b237ad5b4bdd8596c2235ec77295.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/72fcace9c0034af192901de05829181a.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1533626117298290690"
+    },
+    {
+      "project_id": "1372451616818384897",
+      "title": "窝趣长沙培元桥地铁站公寓",
+      "city": "长沙",
+      "district": "开福区",
+      "address": "湖南省长沙市开福区通泰街214号",
+      "rent_from": 1380,
+      "area_min": 16,
+      "area_max": 35,
+      "has_elevator": true,
+      "features": [
+        "复式",
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/5599d632531b42c98ca087df415f2080.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/b6dc7cc77e314361a37b739ab3462866.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/a9a0a1e77d1d4c7a87a3e9aecf2e044c.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/7c54452109a94392943e9997ae8d7dfc.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/21aeb33be112458baaf7a61de869d3f4.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/e97b6e71f08349e2a018493d03546f48.jpg"
+            }
+          ]
+        },
+        {
+          "name": "和风日式风格",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/aafc501b1a8047eba4c059b41e31e1a7.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/f87541e84ba649e88a69590a10a0e107.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/f0a3cb7edf9a4f2f86be5255c09289a6.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/1fe7f10665144e65a5dbdfafd271d226.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/389041eccb154ec990fb974b4851343f.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/9acd20d6b36c4805813585745b00030c.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调复式房",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/bab171451ee641629f226107bc951073.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/dc333b77a9c44b3fb2e98e4efbfeae21.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/12665eb216f14442acb53966c3865a80.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/fbb88ec59df947128b783bfe549d569c.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/87eddd552e6746c5b7a432107d0c5ed7.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/419c650319944328b0d7429cba5d6bfb.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1372451616818384897"
+    }
+  ]
+}

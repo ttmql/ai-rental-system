@@ -1,0 +1,232 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "1968208357273579522",
+      "title": "窝趣石家庄高新人才轻社区",
+      "city": "石家庄",
+      "district": "裕华区",
+      "address": "河北省石家庄市裕华区河北省石家庄市裕华区封龙大街203号翡翠四季大楼",
+      "rent_from": 990,
+      "area_min": 30,
+      "area_max": 69,
+      "has_elevator": true,
+      "features": [
+        "独立卫生"
+      ],
+      "room_types": [
+        {
+          "name": "轻奢城景大床房",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/537af138fd9b4dd5a3223d3799700eaa.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/5ce5a9e58e8d4d258a580c69c16ab96e.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/dcc367f81a8649c4b9a0d7eeb25de373.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/972c3b053a634d089727c6a477c53cf4.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/ff9dd8661de042f9915e478a2fe1b9b4.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/0aae90d62a9443c9a45faf39f9afaec2.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢浪漫大床房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/14eccc1a1b9b4dbc99446ae43b8f158c.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/a5c0cb5e4345485cb38eb8aad25bee25.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/77e5bce725104a319951eddd9e5e0bb0.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/b326412cfdd34895b3b9833b80bf0d17.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/719ede72b5294ebfbd65f51ff260726d.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/0f5cefbbec0d48549599d3e833dfca60.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/6e8885c7c4c54d4fb3f4610b75748356.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/6e10537301db48f08617058cd5b182c7.jpg"
+            }
+          ]
+        },
+        {
+          "name": "温馨大床房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/3902151b701545458daed3a412f90854.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/b39a8e74b51242b7821e2cd720d76fc2.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/3f39ec74157440acbc6ce828ca25c047.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/c9fdab09ee654873b9a446efb1ae56f7.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/46f7e665f8b74972b9f380b460f3286b.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/665b6f896c5c462d86d4eb2106c466e6.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/14542b8596224992a36cdef11b91e1f4.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢套房（一房一厅）",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/3a8365a0b49a4bdaadd6df8036aac4b5.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/e923702f2c124c83a9e4a31686e85453.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/dd6c369502894b9e980091b4e7316ead.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/jpg/798b1b0cfd91410c9da5117eee17da56.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/19e7c7e1c8a24e70a393ebe6707ad3b6.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/c7cbd777b4b04d868510bedf9b336143.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/806301573fa74246985550a50aa67963.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/bf0ae89c9f264769a82a7a0cf2ec4ee9.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调大床房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/24b598610dfb4ae1b088df9f2cc95cdb.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/728153ee5bb342bc915d7d049e6b88be.jpg"
+            },
+            {
+              "label": "衣柜",
+              "url": "https://upload.wowqu.cn/jpg/bd6148942b004732ababed16bd398ea4.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/36c099e4db1d4b9787ffdb808ccf6a2e.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/549ea618f98645f1b340f09fbb69e2a0.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/016fa1286e604fc784e80e0458bc0d8a.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/c3f2120d412a4819850b57d49e2cc0a6.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/c0a8864620b74506829e5f28ca8a9ea8.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢大床房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/58338f195d7d4367a35f8ac59f1c2a14.jpg"
+            },
+            {
+              "label": "橱柜",
+              "url": "https://upload.wowqu.cn/jpg/d0866645618f40a59efbdea64f22ece2.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/74adea9de763466f912edf3eb35f8542.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/22ad88bd4027462fb11a32455776d26e.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/e27a8663cae242e99fde3a28e0617a69.jpg"
+            },
+            {
+              "label": "洗漱区",
+              "url": "https://upload.wowqu.cn/jpg/1b9fb1a12c9f43958122ca91a2456d7a.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/bd97d1eeec4643d886af3e883bcc0498.jpg"
+            },
+            {
+              "label": "户型图",
+              "url": "https://upload.wowqu.cn/jpg/f730e51bb9ee41fdb5681f1b15bb4208.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1968208357273579522"
+    }
+  ]
+}

@@ -784,7 +784,7 @@ String_Id,Data,Overflow,ConstantString,Row_Time_Stamp
 238,fk_lease_contract_landlord_id,0,0,0
 239,fk_rent_bill_contract_id,0,0,0
 240,fk_payment_record_bill_id,0,0,0
-241,"role_code IN ('tenant','landlord','agent','admin')",0,0,0
+241,"role_code IN ('user','agent','admin')",0,0,0
 242,agent_score BETWEEN 0 AND 5,0,0,0
 243,agent_review_count >= 0,0,0,0
 244,area > 0,0,0,0

@@ -14,7 +14,9 @@ engine = create_engine(
 PUBLIC_HOUSE_FIELDS = """
     house_id, title, district, community, address, room_type, area, floor_no,
     total_floors, orientation, decoration, has_elevator, monthly_rent,
-    payment_terms, available_date, viewing_method, facilities, description, status
+    payment_terms, available_date, viewing_method, facilities, description, status,
+    (SELECT m.file_url FROM house_media m WHERE m.house_id = house.house_id
+     ORDER BY m.is_cover DESC, m.sort_no, m.media_id LIMIT 1) AS cover
 """
 
 AI_ORDER = {
@@ -134,12 +136,22 @@ def get_house(house_id):
     with engine.connect() as connection:
         record = connection.execute(
             text(f"""
-                SELECT {PUBLIC_HOUSE_FIELDS}
+                SELECT {PUBLIC_HOUSE_FIELDS}, landlord_id
                 FROM house WHERE house_id = :house_id AND status IN (1, 3)
             """),
             {"house_id": house_id},
         ).mappings().one_or_none()
-    return dict(record) if record else None
+        if record is None:
+            return None
+        photos = connection.execute(text("""
+            SELECT file_url, category FROM house_media WHERE house_id = :house_id
+            ORDER BY is_cover DESC, sort_no, media_id
+        """), {"house_id": house_id}).mappings().all()
+    return {
+        **record,
+        "photos": [photo["file_url"] for photo in photos],
+        "photo_categories": {photo["file_url"]: photo["category"] for photo in photos if photo["category"]},
+    }
 
 
 def get_user(phone):
@@ -153,10 +165,10 @@ def get_user(phone):
         ).mappings().one_or_none()
 
 
-def create_tenant(phone, real_name, password_hash):
+def create_user(phone, real_name, password_hash):
     with engine.begin() as connection:
         return connection.execute(text("""
             INSERT INTO sys_user (phone, real_name, password_hash, role_code)
-            VALUES (:phone, :real_name, :password_hash, 'tenant')
+            VALUES (:phone, :real_name, :password_hash, 'user')
             ON CONFLICT (phone) DO NOTHING RETURNING user_id
         """), {"phone": phone, "real_name": real_name, "password_hash": password_hash}).scalar_one_or_none()

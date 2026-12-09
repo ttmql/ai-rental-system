@@ -16,7 +16,7 @@
 {% if contract.ai_risk_notes %}
 <p class="tip preserve-lines">规则检查提示（供参考）<br>{{ contract.ai_risk_notes }}</p>
 {% endif %}
-{% if contract.status == 1 and role == "tenant" %}
+{% if contract.status == 1 and contract.tenant_id == current_user_id %}
 <h2>模拟签署</h2>
 <div class="box">
   <form method="post" data-api="/api/contracts/{{ contract.contract_id }}/code" data-output="code">
@@ -38,6 +38,6 @@
 {% elif contract.status == 2 %}
 <p>签署时间 {{ contract.signed_at.strftime('%Y-%m-%d %H:%M') }}</p>
 <p><a href="/api/contracts/{{ contract.contract_id }}/download">下载演示合同</a>
-  {% if role == 'tenant' %} · <a href="/bills.html">查看账单</a>{% endif %}</p>
+  {% if contract.tenant_id == current_user_id %} · <a href="/bills.html">查看账单</a>{% endif %}</p>
 {% endif %}
 {% endblock %}

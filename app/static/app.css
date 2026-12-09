@@ -156,6 +156,18 @@ textarea { resize: vertical; }
 .entry-form label, #booking-form label { display: grid; gap: 5px; min-width: 0; }
 .entry-form label:has(input[type="checkbox"]) { display: block; }
 .entry-form .full-row { grid-column: 1 / -1; }
+.upload-photo-list:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: 12px;
+}
+.upload-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
 .entry-form button, .stacked-form button { justify-self: start; }
 
 .search-hero {

@@ -9,7 +9,9 @@
   <tbody>
   {% for house in houses %}
     <tr>
-      <td>{{ house.title }}<br>{{ house.address }} · {{ house.room_type }}<br>{{ house.description }}</td>
+      <td>{{ house.title }}<br>{{ house.address }} · {{ house.room_type }}<br>{{ house.description }}
+        {% if house.cover %}<br><a href="{{ house.cover }}" target="_blank" rel="noopener">查看封面</a>{% endif %}
+      </td>
       <td>{{ house.landlord }}</td><td>{{ house.monthly_rent }} 元</td><td>{{ status_labels[house.status] }}</td>
       <td>{% if house.status == 0 %}
         <form method="post" data-api="/api/admin/houses/{{ house.house_id }}/audit">

@@ -5,20 +5,22 @@ import secrets
 from hashlib import sha256
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, Response
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, Response, UploadFile
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from itsdangerous import BadData, URLSafeTimedSerializer
-from pydantic import BaseModel, Field, StringConstraints, field_validator
+from pydantic import BaseModel, Field, StringConstraints, ValidationError, field_validator
 
 from . import external_houses, leases, listings
-from .ai import DISTRICTS, extract_intent
+from .ai import DISTRICTS
+from .house_agent import run_search
+from .house_photos import PHOTO_CATEGORIES, prepare_photos, visible_photo_path
 from .auth import hash_password, verify_password
 from .bookings import BookingInput, booking_options, cancel_booking, create_booking, list_bookings
-from .db import ROOT_DIR, create_tenant, get_house, get_user, list_houses, search_available_houses
+from .db import ROOT_DIR, create_user, get_house, get_user, list_houses
 
 app = FastAPI(title="安居租房系统")
 STATIC_DIR = ROOT_DIR / "app" / "static"
@@ -89,6 +91,8 @@ def read_session(request):
             session = signer.loads(token, max_age=REMEMBER_SECONDS)
             if not session["remember_me"]:
                 signer.loads(token, max_age=SESSION_SECONDS)
+            if session["role_code"] in ("tenant", "landlord"):
+                session["role_code"] = "user"
             return session
         except BadData:
             pass
@@ -113,7 +117,7 @@ def require_role(session, *roles):
 
 def render_page(request, name, session=None, **context):
     if session:
-        context.update(name=session["real_name"], role=session["role_code"])
+        context.update(name=session["real_name"], role=session["role_code"], current_user_id=session["user_id"])
     return templates.TemplateResponse(
         request, name, context, headers={"Cache-Control": "no-cache"},
     )
@@ -185,7 +189,7 @@ def house_page(request: Request, project: Annotated[str | None, Query(pattern=r"
 
 @app.post("/api/auth/register", status_code=201)
 def register(body: RegisterInput):
-    user_id = create_tenant(body.phone, body.real_name, hash_password(body.password))
+    user_id = create_user(body.phone, body.real_name, hash_password(body.password))
     if user_id is None:
         raise HTTPException(409, "该手机号已注册，请直接登录。")
     return success({"user_id": user_id}, "注册成功，请用新账号登录。")
@@ -231,18 +235,19 @@ def house_detail(house_id: HouseId, session: Annotated[dict, Depends(require_ses
     house = get_house(house_id)
     if house is None:
         raise HTTPException(404, "没有找到这套房源。")
-    if house["status"] == 1 and session["role_code"] == "tenant":
-        house["booking_options"] = booking_options()
-    if session["role_code"] == "tenant":
+    owner_id = house.pop("landlord_id")
+    if session["role_code"] == "user":
+        house["is_owner"] = owner_id == session["user_id"]
+        if house["status"] == 1 and not house["is_owner"]:
+            house["booking_options"] = booking_options()
         house["favorite"] = listings.is_favorite(session["user_id"], house_id)
     return success(house)
 
 
 @app.post("/api/bookings", status_code=201)
 def book_viewing(body: BookingInput, session: Annotated[dict, Depends(require_session)]):
-    if session["role_code"] != "tenant":
-        raise HTTPException(403, "仅租客账号可预约看房。")
-    return {"code": 0, "message": "预约成功", "data": create_booking(session["user_id"], body)}
+    user_id = require_role(session, "user")
+    return {"code": 0, "message": "预约成功", "data": create_booking(user_id, body)}
 
 
 @app.get("/bookings.html", include_in_schema=False)
@@ -251,17 +256,17 @@ def bookings_page(request: Request):
     if session is None:
         return RedirectResponse("/login.html")
     return render_page(request, "bookings.html", session,
-                       bookings=list_bookings(require_role(session, "tenant")))
+                       bookings=list_bookings(require_role(session, "user")))
 
 
 @app.get("/api/bookings")
 def my_bookings(session: Session):
-    return success(list_bookings(require_role(session, "tenant")))
+    return success(list_bookings(require_role(session, "user")))
 
 
 @app.post("/api/bookings/{booking_id}/cancel")
 def cancel_viewing(booking_id: HouseId, session: Session):
-    status = cancel_booking(require_role(session, "tenant"), booking_id)
+    status = cancel_booking(require_role(session, "user"), booking_id)
     message = "预约已取消，时段已释放。" if status == 2 else "预约已取消，此次计为爽约。"
     return success({"status": status}, message)
 
@@ -272,12 +277,12 @@ def favorites_page(request: Request):
     if session is None:
         return RedirectResponse("/login.html")
     return render_page(request, "favorites.html", session,
-                       favorites=listings.list_favorites(require_role(session, "tenant")))
+                       favorites=listings.list_favorites(require_role(session, "user")))
 
 
 @app.post("/api/houses/{house_id}/favorite")
 def favorite_house(house_id: HouseId, body: FavoriteInput, session: Session):
-    listings.set_favorite(require_role(session, "tenant"), house_id, body.favorite)
+    listings.set_favorite(require_role(session, "user"), house_id, body.favorite)
     return success({"favorite": body.favorite}, "已收藏房源。" if body.favorite else "已取消收藏。")
 
 
@@ -286,14 +291,50 @@ def landlord_page(request: Request):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    return render_page(request, "landlord.html", session, districts=DISTRICTS,
-                       houses=listings.managed_listings(require_role(session, "landlord")))
+    return render_page(request, "landlord.html", session, districts=DISTRICTS, photo_categories=PHOTO_CATEGORIES,
+                       houses=listings.managed_listings(require_role(session, "user")))
 
 
 @app.post("/api/landlord/houses", status_code=201)
 def publish_listing(body: listings.ListingInput, session: Session):
-    house_id = listings.submit_listing(require_role(session, "landlord"), body)
+    house_id = listings.submit_listing(require_role(session, "user"), body)
     return success({"house_id": house_id}, "房源已提交，请等待管理员审核。")
+
+
+@app.post("/api/landlord/houses/with-photos", status_code=201)
+def publish_listing_with_photos(
+    session: Session,
+    listing: Annotated[str, Form(max_length=16000)],
+    photos: Annotated[list[UploadFile], File()],
+    photo_categories: Annotated[list[str] | None, Form()] = None,
+):
+    user_id = require_role(session, "user")
+    try:
+        body = listings.ListingInput.model_validate_json(listing)
+    except ValidationError as error:
+        fields = error.errors()
+        detail = "户型请填 1室0厅 或 2室1厅1卫。" if any(e["loc"] == ("room_type",) for e in fields) else "请检查房源表单内容后重试。"
+        raise HTTPException(422, detail) from error
+    house_id = listings.submit_listing(user_id, body, prepare_photos(photos, photo_categories))
+    return success({"house_id": house_id}, "房源和照片已提交，请等待管理员审核。")
+
+
+@app.post("/api/landlord/houses/{house_id}/unlist")
+def unlist_own_house(house_id: HouseId, session: Session):
+    listings.unlist_own_listing(house_id, require_role(session, "user"))
+    return success({"status": 2}, "房源已下架，现有预约会保留。")
+
+
+@app.post("/api/landlord/houses/{house_id}/delete")
+def delete_own_house(house_id: HouseId, session: Session):
+    listings.delete_own_listing(house_id, require_role(session, "user"))
+    return success(None, "房源已删除。")
+
+
+@app.get("/media/house/{filename}", include_in_schema=False)
+def house_photo(filename: Annotated[str, Path(pattern=r"^[0-9a-f]{32}\.jpg$")], session: Session):
+    return FileResponse(visible_photo_path(filename, session), media_type="image/jpeg",
+                        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/admin.html", include_in_schema=False)
@@ -340,8 +381,8 @@ def contracts_page(request: Request):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    user_id = require_role(session, "tenant", "landlord")
-    houses = listings.managed_listings(user_id) if session["role_code"] == "landlord" else []
+    user_id = require_role(session, "user")
+    houses = listings.managed_listings(user_id)
     return render_page(request, "contracts.html", session, contracts=leases.list_contracts(user_id),
                        approved_houses=[house for house in houses if house["status"] == 1])
 
@@ -357,7 +398,7 @@ def contract_page(request: Request, contract_id: Annotated[int, Query(gt=0, le=9
 
 @app.post("/api/contracts", status_code=201)
 def create_contract(body: leases.ContractInput, session: Session):
-    contract_id = leases.draft_contract(require_role(session, "landlord"), body)
+    contract_id = leases.draft_contract(require_role(session, "user"), body)
     return success({"contract_id": contract_id}, "合同已提交给租客签署。")
 
 
@@ -368,19 +409,19 @@ def read_contract(contract_id: HouseId, session: Session):
 
 @app.post("/api/contracts/{contract_id}/code")
 def get_sign_code(contract_id: HouseId, session: Session):
-    code = leases.issue_sign_code(require_role(session, "tenant"), contract_id)
+    code = leases.issue_sign_code(require_role(session, "user"), contract_id)
     return success({"code": code}, "模拟签署码已生成，五分钟内有效。")
 
 
 @app.post("/api/contracts/{contract_id}/sign")
 def sign_contract(contract_id: HouseId, body: leases.SignInput, session: Session):
-    leases.sign_contract(require_role(session, "tenant"), contract_id, body.code)
+    leases.sign_contract(require_role(session, "user"), contract_id, body.code)
     return success(None, "模拟合同已签署，租赁账单已生成。")
 
 
 @app.post("/api/contracts/{contract_id}/return")
 def return_contract(contract_id: HouseId, session: Session):
-    leases.return_contract(require_role(session, "tenant"), contract_id)
+    leases.return_contract(require_role(session, "user"), contract_id)
     return success(None, "合同已退回，请联系房东重新提交。")
 
 
@@ -409,7 +450,7 @@ def bills_page(request: Request):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    bills = leases.list_bills(require_role(session, "tenant"))
+    bills = leases.list_bills(require_role(session, "user"))
     return render_page(request, "bills.html", session, bills=bills,
                        unpaid=sum(bill["amount"] for bill in bills if bill["status"] == 0),
                        paid=sum(bill["amount"] for bill in bills if bill["status"] == 1))
@@ -417,12 +458,12 @@ def bills_page(request: Request):
 
 @app.get("/api/bills")
 def get_bills(session: Session):
-    return success(leases.list_bills(require_role(session, "tenant")))
+    return success(leases.list_bills(require_role(session, "user")))
 
 
 @app.post("/api/bills/pay")
 def simulate_payment(body: leases.PayInput, session: Session):
-    number = leases.pay_bill(require_role(session, "tenant"), body)
+    number = leases.pay_bill(require_role(session, "user"), body)
     return success({"payment_no": number}, "模拟支付已完成。")
 
 
@@ -433,7 +474,7 @@ def ai_house_search(body: SearchInput):
         raise HTTPException(503, "AI 找房尚未配置模型密钥。你仍可以使用普通筛选。")
 
     try:
-        intent = extract_intent(body.message, api_key)
+        items, projects, intent, trace, recommendation = run_search(body.message, api_key)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
         logger.warning("DeepSeek 找房请求失败 %s", type(error).__name__)
         raise HTTPException(502, "暂时无法从模型解析找房条件，请稍后再试。") from error
@@ -443,10 +484,9 @@ def ai_house_search(body: SearchInput):
         return success({
             "items": [], "applied_conditions": [], "unchecked_conditions": intent.unhandled,
             "message": "请提供可查询的条件，如区域、面积、预算、楼层或电梯。",
+            "tool_trace": trace, "recommendation": recommendation,
         })
 
-    items = search_available_houses(intent)
-    projects = external_houses.search_projects(intent)
     if projects:
         message = f"找到 {len(projects)} 个官网公寓项目，按公寓起租价筛选，具体房间和价格请到官网确认。"
         if items:
@@ -463,5 +503,7 @@ def ai_house_search(body: SearchInput):
         "criteria": intent.model_dump(mode="json", exclude_defaults=True),
         "applied_conditions": labels,
         "unchecked_conditions": intent.unhandled,
+        "tool_trace": trace,
+        "recommendation": recommendation,
         "message": message,
     })

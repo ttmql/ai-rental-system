@@ -1,0 +1,292 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "1446665226777436161",
+      "title": "窝趣北京百子湾公寓",
+      "city": "北京",
+      "district": "朝阳区",
+      "address": "北京市北京市朝阳区观音堂799",
+      "rent_from": 1430,
+      "area_min": 20,
+      "area_max": 45,
+      "has_elevator": false,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "高窗房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/2300bfb09960437fab2613788474956e.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/c403c718676d47f285bbd0d7bfd8f5c7.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/91f3918dfe7447dcb8c2973bc167d05b.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/a8c42adc128543e2802471978211ae0f.jpg"
+            }
+          ]
+        },
+        {
+          "name": "标准单间",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/7d235bc838814c1c9485f854ec2d5e3b.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/5b1688d533644bfca323d33c60694d6c.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/4dfb608b97874b2ba826b33573c69017.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/5262ab5852164b5db24bc0b5e1197e7d.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://upload.wowqu.cn/jpg/0625531a22cf4523b28bdf8a5b2186d5.jpg"
+            }
+          ]
+        },
+        {
+          "name": "轻奢城景套房（一室一厅）",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/f4bd242d5d9541d69136bd228a3eb813.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/ee61aae9d83f4a2584f661b013607bd7.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/5a404e066dba493d9634d99c19a56164.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/38cca6ec4fc94cf5a86b72738d97c241.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/1cc28d00533e4028a782379654a28f25.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/f6b17c95c1fe4e7a95bb1f944a7d8519.jpg"
+            }
+          ]
+        },
+        {
+          "name": "简约风大开间",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/4ce42399462a46b5a2ac10fd66d3ab3e.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/7c4575d158964818a75bee712492bbfe.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/abd603543ea942728d66502df11c8815.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpg/f93af7036a994a989c7f960ca5a52ae4.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/b55a44d7175247caa18870637551b5ee.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/jpg/4ff9d2cb903e4dfc955be83e46db0bd3.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1446665226777436161"
+    },
+    {
+      "project_id": "1380347354542583810",
+      "title": "窝趣北京亦庄马驹桥公寓",
+      "city": "北京",
+      "district": "大兴区",
+      "address": "北京市北京市大兴区亦庄马驹桥兴贸3街5号星悦国际",
+      "rent_from": 1440,
+      "area_min": 10,
+      "area_max": 30,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "阳光大窗房",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/d2d4c24d481345479e9850376afd73cc.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/f4ffaefe1b27465bb70de4dfc8e092dd.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/9abbf552cc604dc1a36bd23b1924f83e.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/b92a1bca474a4b6883d21d0557d46ef4.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/876a97292a4c47b89657deb177e7896f.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/38f33c173489461ab2598096890afb4f.jpg"
+            }
+          ]
+        },
+        {
+          "name": "D经济平层",
+          "photos": [
+            {
+              "label": "房型展示",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/3178024e46b9480abb1f7da1925aea33.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/0e3162cd5fa74e2d87788df353cded62.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/88725a8fef6e4fab96e872011cc8de4a.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/85c0b5a95a7d47e5b72654187ad55218.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/90974f03eb294abd8f51d02fe86bbb86.jpg"
+            },
+            {
+              "label": "淋浴间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/0810b20a9250472da50c1d2098b0c594.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1380347354542583810"
+    },
+    {
+      "project_id": "1192625447171543042",
+      "title": "窝趣北京回龙观慧聪园公寓",
+      "city": "北京",
+      "district": "昌平区",
+      "address": "北京市北京市昌平区沙河镇七里渠北村530号慧聪园",
+      "rent_from": 1890,
+      "area_min": 18,
+      "area_max": 38,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "临近地铁",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/0704e6d9ccc54c4d8b05913f6bd90f1b.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/68ef209217664352b51b187d3d0644d9.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/0cb6a6f77cbc4977b85ca838313af4d6.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/f906f2dad5824f01bbd19e36c414c420.jpg"
+            }
+          ]
+        },
+        {
+          "name": "自由工业",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/jpg/641d79be465040c1b61cf281f6859fd7.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/jpeg/5910635c159e42788ed8ccbde6ce36cf.jpeg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/png/1c8257929b454221be350a0d93437a57.png"
+            }
+          ]
+        },
+        {
+          "name": "品味马卡龙",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/jpeg/4b1f68e227394bf5ab9a92b13014bb53.jpeg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/3aa2e5f9553b469baf62f0117d22a3b6.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/bb3e0e2a8a00466b87d7d72b1abe3d13.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/25580f7ec0df44fda2475aa13d750ed3.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://wowquwxmgmqcloudcos.plateno.cc/usr/wowqu/image/prod/houseType/15fdf2e8f76c439aa926ed6798c585cc.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1192625447171543042"
+    }
+  ]
+}

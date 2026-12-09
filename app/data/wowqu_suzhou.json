@@ -1,0 +1,97 @@
+{
+  "collected_on": "2026-12-09",
+  "projects": [
+    {
+      "project_id": "1476043469543084033",
+      "title": "窝趣苏州亨通产业园轻社区",
+      "city": "苏州",
+      "district": "吴江区",
+      "address": "江苏省苏州市吴江市东太湖生态旅游度假区夏蓉街199号亨通数云网智产业园",
+      "rent_from": 900,
+      "area_min": 15,
+      "area_max": 25,
+      "has_elevator": true,
+      "features": [
+        "开放式厨房",
+        "独立卫生",
+        "南北通透",
+        "家电齐全"
+      ],
+      "room_types": [
+        {
+          "name": "格调北欧",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/fb2b55709cae4be380fabdee1eab68fc.jpg"
+            },
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/2d0fe1d0130b4be4bf748aeec0e3a0fd.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/f0ff141a38464c13bf1c3da24ee2e3c8.jpg"
+            }
+          ]
+        },
+        {
+          "name": "自由工业",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/22bc7c91a5ca420eb3ada7cf0ce41e22.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/225451906a1548c8850830ad2ff7de2d.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/8e041382264b44a9a3081f47b11e6fd0.jpg"
+            }
+          ]
+        },
+        {
+          "name": "品味马卡龙",
+          "photos": [
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/8b616b7c396546d8b1eba6b6da67477b.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/568ef358eb7340c6ad031dcb48e09991.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/0a842703497441b48171bc2d03d6cfb8.jpg"
+            }
+          ]
+        },
+        {
+          "name": "格调大床房",
+          "photos": [
+            {
+              "label": "卧室",
+              "url": "https://upload.wowqu.cn/style/59d4a0cc5a244e8d8dbd52ecfde1fa42.jpg"
+            },
+            {
+              "label": "卫生间",
+              "url": "https://upload.wowqu.cn/style/80a71058842b43fdb5b447adf8c28cde.jpg"
+            },
+            {
+              "label": "客厅",
+              "url": "https://upload.wowqu.cn/style/aa65943fbee3485ba7e0018dd777b95e.jpg"
+            },
+            {
+              "label": "厨房",
+              "url": "https://upload.wowqu.cn/style/57bb407e93ca45a198213cc12b0bc7a2.jpg"
+            }
+          ]
+        }
+      ],
+      "source_url": "https://www.wowqu.cn/apartment/info?id=1476043469543084033"
+    }
+  ]
+}

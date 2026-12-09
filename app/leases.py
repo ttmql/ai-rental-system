@@ -85,10 +85,12 @@ def draft_contract(landlord_id, item):
         if house["status"] != 1:
             raise HTTPException(409, "房源须通过审核且处于可租状态。")
         tenant_id = connection.execute(text("""
-            SELECT user_id FROM sys_user WHERE phone = :phone AND role_code = 'tenant'
+            SELECT user_id FROM sys_user WHERE phone = :phone AND role_code = 'user'
         """), {"phone": item.tenant_phone}).scalar_one_or_none()
         if tenant_id is None:
-            raise HTTPException(422, "该手机号没有对应的租客账号。")
+            raise HTTPException(422, "该手机号没有对应的普通用户账号。")
+        if tenant_id == landlord_id:
+            raise HTTPException(422, "不能向自己发起租赁合同。")
         pending = connection.execute(text("""
             SELECT EXISTS(SELECT 1 FROM lease_contract WHERE house_id = :house_id AND status = 1)
         """), {"house_id": item.house_id}).scalar_one()

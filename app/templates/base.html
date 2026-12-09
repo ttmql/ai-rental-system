@@ -14,20 +14,19 @@
       <a class="logo" href="/houses.html"><span class="brand-mark" aria-hidden="true">安</span> 安居租房</a>
       <nav aria-label="主导航">
         <a href="/houses.html">房源列表</a>
-        {% if role == 'tenant' %}
+        {% if role == 'user' %}
         <a href="/bookings.html">我的预约</a>
         <a href="/favorites.html">我的收藏</a>
         <a href="/bills.html">我的账单</a>
-        {% elif role == 'landlord' %}
         <a href="/landlord.html">发布房源</a>
+        <a href="/contracts.html">我的合同</a>
         {% elif role == 'admin' %}
         <a href="/admin.html">管理后台</a>
         {% endif %}
-        {% if role in ('tenant', 'landlord') %}<a href="/contracts.html">我的合同</a>{% endif %}
         <a href="/announcements.html">公告</a>
       </nav>
       <div class="nav-account">
-        <span>{{ name }}</span>
+        <span>{{ name }}{% if role == 'user' %} · 普通用户{% elif role == 'admin' %} · 管理员{% endif %}</span>
         <button class="btn btn-small" id="logout" type="button">退出登录</button>
       </div>
     </div>
