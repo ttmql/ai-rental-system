@@ -4,4 +4,6 @@
 /.env
 /.env.*
 !/.env.example
+/backups/*
+!/backups/rent-ai-*.zip
 __pycache__/

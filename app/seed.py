@@ -4,6 +4,11 @@ from sqlalchemy import text
 
 from .auth import hash_password
 from .db import ROOT_DIR, engine
+from .migrate_catalog_contracts import migrate_catalog_contracts
+from .migrate_catalog_interactions import migrate_catalog_interactions
+from .migrate_chat_receipts import migrate_chat_receipts
+from .migrate_photo_categories import migrate_photo_categories
+from .migrate_social_and_settlement import migrate_social_and_settlement
 
 USERS = (
     ("13800000000", "王小明", "user"),
@@ -29,6 +34,11 @@ def create_schema():
         finally:
             connection.connection.driver_connection.rollback()
             connection.exec_driver_sql("SELECT pg_advisory_unlock(413012031)")
+    migrate_photo_categories()
+    migrate_catalog_interactions()
+    migrate_social_and_settlement()
+    migrate_chat_receipts()
+    migrate_catalog_contracts()
 
 
 def seed_demo():

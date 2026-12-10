@@ -5,6 +5,7 @@
 <h1>{{ contract.title }}</h1>
 {% set statuses = {0:'已退回',1:'待签署',2:'已签署'} %}
 <p>{{ contract.contract_no }} · {{ statuses[contract.status] }}</p>
+{% if contract.catalog_ref %}<p class="tip">采集房源演示合同，租金取自本站目录参考价。</p>{% endif %}
 <p>房东 {{ contract.landlord_name }} · 租客 {{ contract.tenant_name }}</p>
 <p>租期 {{ contract.start_date }} 至 {{ contract.end_date }} · 月租 {{ contract.monthly_rent }} 元 · 押金 {{ contract.deposit }} 元 · {{ contract.payment_terms }}</p>
 <h2>合同条款</h2>

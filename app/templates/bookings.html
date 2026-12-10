@@ -1,26 +1,47 @@
 {% extends "base.html" %}
+{% from "empty_state.html" import empty_state %}
 {% block title %}我的预约{% endblock %}
 {% block content %}
-<h1>我的看房预约</h1>
+<h1>{{ '收到的预约' if tab == 'received' else '我的看房预约' }}</h1>
+<nav class="section-tabs" aria-label="预约分类">
+  <a class="btn" href="/bookings.html"{% if tab == 'mine' %} aria-current="page"{% endif %}>我的预约</a>
+  <a class="btn" href="/bookings.html?tab=received"{% if tab == 'received' %} aria-current="page"{% endif %}>收到的预约</a>
+</nav>
 {% if bookings %}
 <div class="table-scroll">
   <table>
-    <thead><tr><th>房源</th><th>看房时间</th><th>联系电话</th><th>状态</th><th>操作</th></tr></thead>
+    <thead><tr><th>房源</th>{% if tab == 'received' %}<th>预约人</th>{% endif %}
+      <th>看房时间</th><th>联系电话</th><th>状态</th><th>操作</th></tr></thead>
     <tbody>
     {% for booking in bookings %}
       <tr>
-        <td>{{ booking.title }}</td>
+        <td>{% if booking.detail_url %}<a href="{{ booking.detail_url }}">{{ booking.title }}</a>
+            {% else %}{{ booking.title }}{% endif %}
+            {% if booking.catalog_source %}<br>{{ booking.catalog_source }}{% endif %}</td>
+        {% if tab == 'received' %}
+        <td><a href="/profile.html?user_id={{ booking.tenant_id }}">{{ booking.tenant_name }}</a>
+          {% if booking.tenant_id != current_user_id %}<br><a href="/chat.html?peer={{ booking.tenant_id }}">发消息</a>{% endif %}</td>
+        {% endif %}
         <td>{{ booking.booking_date }} {{ booking.time_slot.strftime('%H:%M') }}</td>
-        <td>{{ booking.contact_phone }}</td>
-        <td>{% if booking.status == 1 %}{{ '待看房' if booking.upcoming else '时段已结束' }}
+        <td>{{ booking.contact_phone or '—' }}</td>
+        <td>{% if booking.status == 1 %}{% if booking.publisher_confirmed_at %}已确认{% if not booking.upcoming %} · 时段已结束{% endif %}
+          {% elif not booking.upcoming %}时段已结束{% else %}待发布者确认{% endif %}
           {% elif booking.status == 2 %}已取消{% else %}已取消（计爽约）{% endif %}</td>
         <td>
-          {% if booking.status == 1 and booking.upcoming %}
+          {% if tab == 'received' and booking.status == 1 and booking.upcoming and not booking.publisher_confirmed_at %}
+          <form method="post" data-api="/api/bookings/{{ booking.booking_id }}/confirm">
+            <button class="btn btn-main" type="submit">确认看房</button>
+            <span data-form-status aria-live="polite"></span>
+          </form>
+          {% elif tab == 'mine' and booking.status == 1 and booking.upcoming %}
           <form method="post" data-api="/api/bookings/{{ booking.booking_id }}/cancel"
                 data-confirm="确定取消这条预约？临近看房时间取消可能计为爽约。">
             <button class="btn" type="submit">取消预约</button>
             <span data-form-status aria-live="polite"></span>
           </form>
+          {% endif %}
+          {% if tab == 'received' and booking.booking_id in signable_ids %}
+          <a class="btn" href="/contracts.html?booking_id={{ booking.booking_id }}">发起签约</a>
           {% endif %}
         </td>
       </tr>
@@ -28,5 +49,9 @@
     </tbody>
   </table>
 </div>
-{% else %}<p>暂无预约。<a href="/houses.html">去找房</a></p>{% endif %}
+{% elif tab == 'received' %}
+{{ empty_state('✓', '还没有收到预约', '有人预约你发布的房源后，你可以在这里查看并确认看房时间。', '管理我的房源', '/landlord.html#published-houses') }}
+{% else %}
+{{ empty_state('✓', '还没有看房预约', '在房源详情选择看房日期和时段，提交后可在这里查看预约进度。', '浏览房源', '/houses.html') }}
+{% endif %}
 {% endblock %}

@@ -32,6 +32,7 @@
       <section class="box detail-information">
         <h2>公寓信息</h2>
         <dl>
+          {% if publisher %}<div><dt>站内发布者</dt><dd>{% if role == 'user' %}<a href="/profile.html?user_id={{ publisher.user_id }}">{{ publisher.real_name }}</a>{% else %}{{ publisher.real_name }}{% endif %}</dd></div>{% endif %}
           <div><dt>区域</dt><dd>{{ project.city }}市{{ project.district }}</dd></div>
           <div><dt>使用面积{% if project.area_min != project.area_max %}范围{% endif %}</dt><dd>
             {{ project.area_min }}{% if project.area_min != project.area_max %}–{{ project.area_max }}{% endif %} ㎡
@@ -46,10 +47,12 @@
         {% endif %}
       </section>
     </div>
-    <aside class="box booking-panel">
+    <aside class="box booking-panel" aria-labelledby="booking-heading">
       <p class="booking-price"><strong class="price">¥{{ "{:,}".format(project.rent_from) }} 起 / 月</strong></p>
       <p class="booking-terms">公寓起价，实际租金和空房以官网为准。</p>
-      <a class="btn btn-main" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">前往窝趣官网</a>
+      {% include "booking_controls.html" %}
+      {% include "catalog_contract_controls.html" %}
+      <p><a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">查看窝趣官网资料</a></p>
       <p class="booking-terms project-source">资料采集于 {{ project.collected_on }}</p>
     </aside>
   </div>

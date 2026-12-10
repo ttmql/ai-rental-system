@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 import secrets
@@ -6,6 +5,7 @@ from hashlib import sha256
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, Response, UploadFile
+from fastapi.encoders import jsonable_encoder
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
@@ -14,17 +14,20 @@ from fastapi.templating import Jinja2Templates
 from itsdangerous import BadData, URLSafeTimedSerializer
 from pydantic import BaseModel, Field, StringConstraints, ValidationError, field_validator
 
-from . import external_houses, leases, listings
+from . import external_houses, leases, listings, social
 from .ai import DISTRICTS
 from .house_agent import run_search
 from .house_photos import PHOTO_CATEGORIES, prepare_photos, visible_photo_path
 from .auth import hash_password, verify_password
-from .bookings import BookingInput, booking_options, cancel_booking, create_booking, list_bookings
+from .bookings import BookingInput, booking_options, cancel_booking, confirm_booking, create_booking, list_bookings
+from .catalog_listings import (
+    CATALOG_REF_PATTERN, PUBLIC_RECORDS, PUBLIC_SNAPSHOT, catalog_publisher, published_catalog,
+    with_catalog_publisher,
+)
 from .db import ROOT_DIR, create_user, get_house, get_user, list_houses
 
 app = FastAPI(title="安居租房系统")
 STATIC_DIR = ROOT_DIR / "app" / "static"
-PUBLIC_RENTAL_SNAPSHOT = ROOT_DIR / "app" / "data" / "hangzhou_public_rentals.json"
 app.mount("/assets", StaticFiles(directory=STATIC_DIR), name="assets")
 app.mount("/prototype", StaticFiles(directory=ROOT_DIR / "prototype"), name="prototype")
 templates = Jinja2Templates(directory=ROOT_DIR / "app" / "templates")
@@ -42,6 +45,7 @@ signer = URLSafeTimedSerializer(os.getenv("SESSION_SECRET") or secrets.token_url
 dummy_hash = hash_password(secrets.token_hex(16))
 
 HouseId = Annotated[int, Path(gt=0, le=9_223_372_036_854_775_807)]
+QueryId = Annotated[int | None, Query(gt=0, le=9_223_372_036_854_775_807)]
 Budget = Literal["under-2000", "2000-3500", "over-3500"]
 
 
@@ -119,7 +123,7 @@ def render_page(request, name, session=None, **context):
     if session:
         context.update(name=session["real_name"], role=session["role_code"], current_user_id=session["user_id"])
     return templates.TemplateResponse(
-        request, name, context, headers={"Cache-Control": "no-cache"},
+        request, name, context, headers={"Cache-Control": "private, no-store" if session else "no-cache"},
     )
 
 
@@ -160,22 +164,44 @@ def public_rentals_page(
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    snapshot = json.loads(PUBLIC_RENTAL_SNAPSHOT.read_text(encoding="utf-8"))
     budget = int(max_rent) if max_rent else None
     records = [
-        record for record in snapshot["records"]
+        record for record in PUBLIC_RECORDS.values()
         if (not district or record["district"] == district)
         and (budget is None or record["monthly_rent"] <= budget)
     ]
-    districts = list(dict.fromkeys(record["district"] for record in snapshot["records"]))
+    districts = list(dict.fromkeys(record["district"] for record in PUBLIC_RECORDS.values()))
     return render_page(
-        request, "public_rentals.html", session, snapshot=snapshot, records=records,
-        districts=districts, selected_district=district, max_rent=max_rent,
+        request, "public_rentals.html", session, snapshot=PUBLIC_SNAPSHOT, records=records,
+        districts=districts, selected_district=district, max_rent=max_rent, publisher=catalog_publisher(),
     )
 
 
+def catalog_actions(session, ref):
+    actions = {"catalog_ref": ref}
+    if session["role_code"] == "user":
+        actions["booking_options"] = jsonable_encoder(booking_options())
+        actions["favorite"] = listings.is_favorite(session["user_id"], None, catalog_ref=ref)
+    return actions
+
+
+def catalog_detail_context(session, ref):
+    publisher = catalog_publisher()
+    status = leases.catalog_contract_status(ref)
+    is_publisher = publisher is not None and publisher["user_id"] == session["user_id"] and session["role_code"] == "user"
+    can_draft = is_publisher and status is None and any(
+        booking["catalog_ref"] == ref for booking in leases.contract_bookings(session["user_id"])
+    )
+    return {"catalog_actions": catalog_actions(session, ref), "publisher": publisher, "catalog_ref": ref,
+            "catalog_contract_status": status, "can_draft_catalog": can_draft, "is_catalog_publisher": is_publisher}
+
+
 @app.get("/detail.html", include_in_schema=False)
-def house_page(request: Request, project: Annotated[str | None, Query(pattern=r"^\d{1,19}$")] = None):
+def house_page(
+    request: Request,
+    project: Annotated[str | None, Query(pattern=r"^\d{1,19}$")] = None,
+    catalog: Annotated[str | None, Query(pattern=CATALOG_REF_PATTERN)] = None,
+):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
@@ -183,7 +209,15 @@ def house_page(request: Request, project: Annotated[str | None, Query(pattern=r"
         item = external_houses.PROJECTS.get(project)
         if item is None:
             raise HTTPException(404, "没有找到这个公寓项目。")
-        return render_page(request, "external_detail.html", session, project=item)
+        ref = f"wowqu-{project}"
+        return render_page(request, "external_detail.html", session, project=item,
+                           **catalog_detail_context(session, ref))
+    if catalog is not None:
+        record = PUBLIC_RECORDS.get(catalog)
+        if record is None:
+            raise HTTPException(404, "没有找到这条公租房记录。")
+        return render_page(request, "public_rental_detail.html", session, record=record,
+                           **catalog_detail_context(session, catalog))
     return render_page(request, "detail.html", session)
 
 
@@ -216,6 +250,96 @@ def logout(response: Response):
     return success(None)
 
 
+@app.get("/profile.html", include_in_schema=False)
+def profile_page(request: Request, user_id: QueryId = None):
+    session = read_session(request)
+    if session is None:
+        return RedirectResponse("/login.html")
+    viewer_id = require_role(session, "user")
+    target = user_id if user_id is not None else viewer_id
+    return render_page(request, "profile.html", session, profile=social.get_profile(target),
+                       relationship=social.friend_state(viewer_id, target))
+
+
+@app.post("/api/profile")
+def edit_profile(
+    session: Session,
+    nickname: Annotated[str, Form(max_length=32)],
+    bio: Annotated[str, Form(max_length=300)] = "",
+    avatar: Annotated[UploadFile | None, File()] = None,
+    remove_avatar: Annotated[bool, Form()] = False,
+):
+    user_id = require_role(session, "user")
+    try:
+        profile = social.ProfileInput(nickname=nickname, bio=bio)
+    except ValidationError as error:
+        raise HTTPException(422, "请填写有效昵称并检查资料长度。") from error
+    avatar_bytes = prepare_photos([avatar], None, max_side=320)[0][0] if avatar and avatar.filename else None
+    social.save_profile(user_id, profile, avatar_bytes, avatar_bytes is not None or remove_avatar)
+    return success(None, "个人资料已保存。")
+
+
+@app.get("/media/avatar/{user_id}", include_in_schema=False)
+def avatar_image(user_id: HouseId, session: Session):
+    require_role(session, "user")
+    return Response(social.get_avatar(user_id), media_type="image/jpeg",
+                    headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@app.post("/api/friends/{peer_id}/request")
+def request_friend(peer_id: HouseId, session: Session):
+    user_id = require_role(session, "user")
+    social.request_friend(user_id, peer_id)
+    state = social.friend_state(user_id, peer_id)
+    messages = {"friend": "你们已经是好友。", "incoming": "对方已向你发出好友申请。",
+                "outgoing": "好友申请已发送。", "none": "好友申请已处理。"}
+    return success({"relationship": state}, messages[state])
+
+
+@app.post("/api/friends/{peer_id}/{decision}")
+def respond_to_friend(peer_id: HouseId, decision: Literal["accept", "decline"], session: Session):
+    social.respond_to_friend(require_role(session, "user"), peer_id, decision == "accept")
+    return success(None, "已添加好友。" if decision == "accept" else "已拒绝好友申请。")
+
+
+@app.get("/chat.html", include_in_schema=False)
+def chat_page(request: Request, peer: QueryId = None):
+    session = read_session(request)
+    if session is None:
+        return RedirectResponse("/login.html")
+    user_id = require_role(session, "user")
+    if peer == user_id:
+        return RedirectResponse("/chat.html")
+    return render_page(request, "chat.html", session, peer=social.get_profile(peer) if peer else None)
+
+
+@app.get("/api/chat/contacts")
+def chat_contacts(session: Session, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    return success(social.chat_contacts(require_role(session, "user")))
+
+
+@app.get("/api/chat/{peer_id}/messages")
+def chat_messages(peer_id: HouseId, session: Session, response: Response,
+                  before: QueryId = None, after: QueryId = None):
+    if before is not None and after is not None:
+        raise HTTPException(422, "请选择一个查询方向。")
+    response.headers["Cache-Control"] = "private, no-store"
+    return success(social.chat_messages(require_role(session, "user"), peer_id, before, after))
+
+
+@app.post("/api/chat/{peer_id}/messages", status_code=201)
+def send_message(peer_id: HouseId, body: social.MessageInput, session: Session):
+    social.send_message(require_role(session, "user"), peer_id, body)
+    return success(None, "消息已发送。")
+
+
+@app.post("/api/chat/{peer_id}/read")
+def read_chat(peer_id: HouseId, body: social.ReadChatInput, session: Session):
+    social.mark_chat_read(require_role(session, "user"), peer_id, body.through_id)
+    return success(None)
+
+
 @app.get("/api/houses", dependencies=[Depends(require_session)])
 def houses(
     district: Annotated[str | None, Query(max_length=32)] = None,
@@ -227,7 +351,7 @@ def houses(
         raise HTTPException(422, "没有找到该城市，请从下拉列表重新选择。")
     items = list_houses(district=district, budget=budget, rooms=rooms) if city in (None, "hangzhou") else []
     projects = external_houses.list_projects(district, budget, city) if city != "hangzhou" and not rooms else []
-    return success({"items": items, "total": len(items), "projects": projects})
+    return success({"items": items, "total": len(items), "projects": with_catalog_publisher(projects)})
 
 
 @app.get("/api/houses/{house_id}")
@@ -238,8 +362,9 @@ def house_detail(house_id: HouseId, session: Annotated[dict, Depends(require_ses
     owner_id = house.pop("landlord_id")
     if session["role_code"] == "user":
         house["is_owner"] = owner_id == session["user_id"]
-        if house["status"] == 1 and not house["is_owner"]:
-            house["booking_options"] = booking_options()
+        profile = social.get_profile(owner_id)
+        house["publisher"] = {"user_id": profile["user_id"], "nickname": profile["nickname"]}
+        house["booking_options"] = booking_options()
         house["favorite"] = listings.is_favorite(session["user_id"], house_id)
     return success(house)
 
@@ -251,12 +376,15 @@ def book_viewing(body: BookingInput, session: Annotated[dict, Depends(require_se
 
 
 @app.get("/bookings.html", include_in_schema=False)
-def bookings_page(request: Request):
+def bookings_page(request: Request, tab: Literal["mine", "received"] = "mine"):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    return render_page(request, "bookings.html", session,
-                       bookings=list_bookings(require_role(session, "user")))
+    user_id = require_role(session, "user")
+    received = tab == "received"
+    signable_ids = {row["booking_id"] for row in leases.contract_bookings(user_id)} if received else set()
+    return render_page(request, "bookings.html", session, tab=tab, signable_ids=signable_ids,
+                       bookings=list_bookings(user_id, received=received))
 
 
 @app.get("/api/bookings")
@@ -269,6 +397,12 @@ def cancel_viewing(booking_id: HouseId, session: Session):
     status = cancel_booking(require_role(session, "user"), booking_id)
     message = "预约已取消，时段已释放。" if status == 2 else "预约已取消，此次计为爽约。"
     return success({"status": status}, message)
+
+
+@app.post("/api/bookings/{booking_id}/confirm")
+def confirm_viewing(booking_id: HouseId, session: Session):
+    confirm_booking(require_role(session, "user"), booking_id)
+    return success(None, "已确认看房预约。")
 
 
 @app.get("/favorites.html", include_in_schema=False)
@@ -286,13 +420,21 @@ def favorite_house(house_id: HouseId, body: FavoriteInput, session: Session):
     return success({"favorite": body.favorite}, "已收藏房源。" if body.favorite else "已取消收藏。")
 
 
+@app.post("/api/catalog/{catalog_ref}/favorite")
+def favorite_catalog_house(catalog_ref: Annotated[str, Path(pattern=CATALOG_REF_PATTERN)],
+                           body: FavoriteInput, session: Session):
+    listings.set_favorite(require_role(session, "user"), None, body.favorite, catalog_ref=catalog_ref)
+    return success({"favorite": body.favorite}, "已收藏房源。" if body.favorite else "已取消收藏。")
+
+
 @app.get("/landlord.html", include_in_schema=False)
 def landlord_page(request: Request):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
+    user_id = require_role(session, "user")
     return render_page(request, "landlord.html", session, districts=DISTRICTS, photo_categories=PHOTO_CATEGORIES,
-                       houses=listings.managed_listings(require_role(session, "user")))
+                       houses=listings.managed_listings(user_id), catalog_houses=published_catalog(user_id))
 
 
 @app.post("/api/landlord/houses", status_code=201)
@@ -377,14 +519,20 @@ def publish_announcement(announcement_id: HouseId, session: Session):
 
 
 @app.get("/contracts.html", include_in_schema=False)
-def contracts_page(request: Request):
+def contracts_page(
+    request: Request,
+    booking_id: QueryId = None,
+    catalog: Annotated[str | None, Query(pattern=CATALOG_REF_PATTERN)] = None,
+):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
     user_id = require_role(session, "user")
-    houses = listings.managed_listings(user_id)
+    bookings = leases.contract_bookings(user_id)
+    if booking_id is None and catalog is not None:
+        booking_id = next((row["booking_id"] for row in bookings if row["catalog_ref"] == catalog), None)
     return render_page(request, "contracts.html", session, contracts=leases.list_contracts(user_id),
-                       approved_houses=[house for house in houses if house["status"] == 1])
+                       bookings=bookings, selected_booking=booking_id)
 
 
 @app.get("/contract.html", include_in_schema=False)
@@ -446,14 +594,15 @@ def download_contract(contract_id: HouseId, session: Session):
 
 
 @app.get("/bills.html", include_in_schema=False)
-def bills_page(request: Request):
+def bills_page(request: Request, tab: Literal["pay", "receive"] = "pay"):
     session = read_session(request)
     if session is None:
         return RedirectResponse("/login.html")
-    bills = leases.list_bills(require_role(session, "user"))
-    return render_page(request, "bills.html", session, bills=bills,
+    bills = leases.list_bills(require_role(session, "user"), receiving=tab == "receive")
+    return render_page(request, "bills.html", session, bills=bills, tab=tab,
                        unpaid=sum(bill["amount"] for bill in bills if bill["status"] == 0),
-                       paid=sum(bill["amount"] for bill in bills if bill["status"] == 1))
+                       pending=sum(bill["amount"] for bill in bills if bill["payment_stage"] in ("awaiting_landlord", "awaiting_tenant")),
+                       settled=sum(bill["amount"] for bill in bills if bill["payment_stage"] == "settled"))
 
 
 @app.get("/api/bills")
@@ -464,7 +613,14 @@ def get_bills(session: Session):
 @app.post("/api/bills/pay")
 def simulate_payment(body: leases.PayInput, session: Session):
     number = leases.pay_bill(require_role(session, "user"), body)
-    return success({"payment_no": number}, "模拟支付已完成。")
+    return success({"payment_no": number}, "付款已登记，可在账单查看结算进度。")
+
+
+@app.post("/api/bills/{bill_id}/confirm")
+def confirm_bill(bill_id: HouseId, session: Session):
+    result = leases.confirm_bill(require_role(session, "user"), bill_id)
+    message = "双方已确认，模拟结算完成。" if result["payment_stage"] == "settled" else "已确认，等待承租人最终确认。"
+    return success(result, message)
 
 
 @app.post("/api/ai/house-search", dependencies=[Depends(require_session)])
@@ -499,7 +655,7 @@ def ai_house_search(body: SearchInput):
         message = "暂时没有房源同时符合这些筛选条件。"
     return success({
         "items": items,
-        "projects": projects,
+        "projects": with_catalog_publisher(projects),
         "criteria": intent.model_dump(mode="json", exclude_defaults=True),
         "applied_conditions": labels,
         "unchecked_conditions": intent.unhandled,

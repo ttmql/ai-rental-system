@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 from sqlalchemy import text
 
+from .catalog_listings import label_catalog_rows, require_catalog_listing
 from .db import engine
 from .house_photos import remove_photo_files, write_photos
 
@@ -148,40 +149,46 @@ def audit_listing(house_id, decision):
     return status
 
 
-def set_favorite(user_id, house_id, favorite):
+def set_favorite(user_id, house_id, favorite, *, catalog_ref=None):
     with engine.begin() as connection:
-        params = {"user_id": user_id, "house_id": house_id}
+        params = {"user_id": user_id, "house_id": house_id, "catalog_ref": catalog_ref}
         if favorite:
-            found = connection.execute(text("""
-                SELECT house_id FROM house WHERE house_id = :house_id AND status IN (1, 3) FOR SHARE
-            """), params).scalar_one_or_none()
-            if found is None:
-                raise HTTPException(404, "没有找到这套房源。")
+            if catalog_ref:
+                require_catalog_listing(catalog_ref)
+            else:
+                found = connection.execute(text("""
+                    SELECT house_id FROM house WHERE house_id = :house_id AND status IN (1, 3) FOR SHARE
+                """), params).scalar_one_or_none()
+                if found is None:
+                    raise HTTPException(404, "没有找到这套房源。")
             connection.execute(text("""
-                INSERT INTO house_favorite (user_id, house_id) VALUES (:user_id, :house_id)
-                ON CONFLICT (user_id, house_id) DO NOTHING
+                INSERT INTO house_favorite (user_id, house_id, catalog_ref)
+                VALUES (:user_id, :house_id, :catalog_ref)
+                ON CONFLICT DO NOTHING
             """), params)
         else:
             connection.execute(text("""
-                DELETE FROM house_favorite WHERE user_id = :user_id AND house_id = :house_id
+                DELETE FROM house_favorite
+                WHERE user_id = :user_id AND (house_id = :house_id OR catalog_ref = :catalog_ref)
             """), params)
 
 
 def list_favorites(user_id):
     with engine.connect() as connection:
         rows = connection.execute(text("""
-            SELECT h.house_id, h.title, h.district, h.monthly_rent, h.status FROM house_favorite f
-            JOIN house h USING (house_id) WHERE f.user_id = :user_id
-            ORDER BY f.created_at DESC, h.house_id DESC
+            SELECT f.house_id, f.catalog_ref, h.title, h.district, h.monthly_rent, h.status
+            FROM house_favorite f LEFT JOIN house h USING (house_id) WHERE f.user_id = :user_id
+            ORDER BY f.created_at DESC, f.id DESC
         """), {"user_id": user_id})
-        return [dict(row) for row in rows.mappings()]
+        return list(label_catalog_rows(rows.mappings()))
 
 
-def is_favorite(user_id, house_id):
+def is_favorite(user_id, house_id, *, catalog_ref=None):
     with engine.connect() as connection:
         return connection.execute(text("""
-            SELECT EXISTS(SELECT 1 FROM house_favorite WHERE user_id = :user_id AND house_id = :house_id)
-        """), {"user_id": user_id, "house_id": house_id}).scalar_one()
+            SELECT EXISTS(SELECT 1 FROM house_favorite
+                WHERE user_id = :user_id AND (house_id = :house_id OR catalog_ref = :catalog_ref))
+        """), {"user_id": user_id, "house_id": house_id, "catalog_ref": catalog_ref}).scalar_one()
 
 
 def list_announcements(*, include_drafts=False):

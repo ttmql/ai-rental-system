@@ -1,0 +1,13 @@
+{% macro empty_state(icon, title, description, action_label=none, action_url=none, secondary_url=none, secondary_label=none) %}
+<section class="list-empty">
+  <div class="list-empty-icon" aria-hidden="true">{{ icon }}</div>
+  <h2>{{ title }}</h2>
+  <p>{{ description }}</p>
+  {% if action_url %}
+  <div class="list-empty-actions">
+    <a class="btn btn-main" href="{{ action_url }}">{{ action_label }}</a>
+    {% if secondary_url %}<a class="btn" href="{{ secondary_url }}">{{ secondary_label }}</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endmacro %}

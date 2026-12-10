@@ -1,0 +1,9 @@
+{% if catalog_contract_status == 2 %}
+<p class="booking-terms">此房源已签署站内演示合同。</p>
+{% elif catalog_contract_status == 1 %}
+<p class="booking-terms">此房源有一份待签署的演示合同。</p>
+{% elif can_draft_catalog %}
+<p><a class="btn" href="/contracts.html?catalog={{ catalog_ref }}">发起签约</a></p>
+{% elif is_catalog_publisher %}
+<p class="booking-terms"><a href="/bookings.html?tab=received">确认对方的预约</a>后可发起签约。</p>
+{% endif %}

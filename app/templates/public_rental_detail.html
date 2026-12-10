@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ record.community }}{% endblock %}
+{% block page %}catalog-detail{% endblock %}
+{% block content %}
+<p><a href="/public-rentals.html">← 返回杭州公租房档案</a></p>
+<article>
+  <div class="detail-heading">
+    <div><h1>{{ record.community }}</h1><p>杭州市{{ record.district }} · {{ record.layout }}</p></div>
+    <span class="status-pill">杭州公租房</span>
+  </div>
+  <div class="detail-layout">
+    <section class="box detail-information">
+      <h2>档案信息</h2>
+      <dl>
+        {% if publisher %}<div><dt>站内发布者</dt><dd>{% if role == 'user' %}<a href="/profile.html?user_id={{ publisher.user_id }}">{{ publisher.real_name }}</a>{% else %}{{ publisher.real_name }}{% endif %}</dd></div>{% endif %}
+        <div><dt>建筑面积</dt><dd>{{ "%g"|format(record.area) }} ㎡</dd></div>
+        <div><dt>租金标准</dt><dd>{{ "%g"|format(record.unit_rent) }} 元/㎡/月</dd></div>
+      </dl>
+      <p>资料来自公开配租清单。当前房源与申请条件以主管部门公布的信息为准。</p>
+    </section>
+    <aside class="box booking-panel" aria-labelledby="booking-heading">
+      <p class="booking-price"><strong class="price">¥{{ "{:,.2f}".format(record.monthly_rent) }} / 月</strong></p>
+      <p class="booking-terms">清单参考月租</p>
+      {% include "booking_controls.html" %}
+      {% include "catalog_contract_controls.html" %}
+    </aside>
+  </div>
+</article>
+{% endblock %}

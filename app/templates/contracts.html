@@ -1,27 +1,39 @@
 {% extends "base.html" %}
+{% from "empty_state.html" import empty_state %}
 {% block title %}我的合同{% endblock %}
 {% block content %}
 <h1>我的合同</h1>
-{% if approved_houses %}
+{% if bookings %}
 <h2>发起签约</h2>
 <form class="box entry-form" method="post" data-api="/api/contracts">
-  <label>已上架房源 <select name="house_id">
-    {% for house in approved_houses %}<option value="{{ house.house_id }}">{{ house.title }}</option>{% endfor %}
+  <label class="full-row">已确认预约 <select name="booking_id" required>
+    <option value="">请选择房源与预约人</option>
+    {% for booking in bookings %}
+    <option value="{{ booking.booking_id }}"{% if booking.booking_id == selected_booking %} selected{% endif %}>{{ booking.title }} · {{ booking.tenant_name }} · {{ booking.booking_date }} {{ booking.time_slot.strftime('%H:%M') }} · ¥{{ booking.monthly_rent }}/月</option>
+    {% endfor %}
   </select></label>
-  <label>租客手机号 <input name="tenant_phone" type="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required></label>
+  <p class="full-row">房源和承租人由所选预约决定。采集房源按目录参考月租出账，默认押一付一。</p>
   <label>租期开始 <input name="start_date" type="date" required></label>
   <label>租期结束 <input name="end_date" type="date" required></label>
   <label class="full-row">合同条款 <textarea name="contract_text" rows="6" maxlength="8000" required></textarea></label>
   <button class="btn btn-main" type="submit">发给租客签署</button>
   <p data-form-status class="full-row" aria-live="polite"></p>
 </form>
+{% elif contracts %}
+<p class="tip">目前没有可签约的已确认预约。<a href="/bookings.html?tab=received">查看收到的预约</a></p>
 {% endif %}
 {% set statuses = {0:'已退回',1:'待签署',2:'已签署'} %}
+{% if contracts %}
 <h2>合同列表</h2>
 {% for contract in contracts %}
 <section class="box">
   <h3><a href="/contract.html?contract_id={{ contract.contract_id }}">{{ contract.title }}</a></h3>
   <p>{{ contract.contract_no }} · {{ statuses[contract.status] }} · {{ contract.start_date }} 至 {{ contract.end_date }}</p>
 </section>
-{% else %}<p>暂无合同。</p>{% endfor %}
+{% endfor %}
+{% elif bookings %}
+{{ empty_state('≡', '暂无合同', '发起签约后，待签署和已签署的合同都会显示在这里。') }}
+{% else %}
+{{ empty_state('≡', '暂无合同', '收到的预约确认后可以发起签约。对方发给你签署的合同也会出现在这里。', '查看收到的预约', '/bookings.html?tab=received', '/bookings.html', '我的预约') }}
+{% endif %}
 {% endblock %}

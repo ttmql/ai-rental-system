@@ -1,12 +1,19 @@
 {% extends "base.html" %}
+{% from "empty_state.html" import empty_state %}
 {% block title %}我的账单{% endblock %}
 {% block content %}
-<h1>我的账单</h1>
+<h1>{{ '我的收款' if tab == 'receive' else '我的账单' }}</h1>
+<nav class="section-tabs" aria-label="账单分类">
+  <a class="btn" href="/bills.html"{% if tab == 'pay' %} aria-current="page"{% endif %}>我的账单</a>
+  <a class="btn" href="/bills.html?tab=receive"{% if tab == 'receive' %} aria-current="page"{% endif %}>我的收款</a>
+</nav>
 <div class="bill-summary">
-  <section class="box bill-unpaid"><h2>待缴金额</h2><p><strong>¥{{ '%.2f'|format(unpaid) }}</strong></p></section>
-  <section class="box"><h2>已缴金额</h2><p><strong>¥{{ '%.2f'|format(paid) }}</strong></p></section>
+  <section class="box bill-unpaid"><h2>待付款</h2><p><strong>¥{{ '%.2f'|format(unpaid) }}</strong></p></section>
+  <section class="box"><h2>待结算</h2><p><strong>¥{{ '%.2f'|format(pending) }}</strong></p></section>
+  <section class="box"><h2>{{ '模拟入账' if tab == 'receive' else '已结算' }}</h2><p><strong>¥{{ '%.2f'|format(settled) }}</strong></p></section>
 </div>
 {% if bills %}
+{% set labels = {'unpaid':'待付款', 'awaiting_landlord':'待发布者确认', 'awaiting_tenant':'待承租人确认', 'settled':'已结算'} %}
 <div class="table-scroll"><table>
   <thead><tr><th>房源与账期</th><th>类型</th><th>金额</th><th>应缴日期</th><th>状态与操作</th></tr></thead>
   <tbody>
@@ -16,23 +23,31 @@
     <td>{{ '押金' if bill.bill_type == 'deposit' else '租金' }}</td>
     <td>{{ bill.amount }} 元</td><td>{{ bill.due_date }}</td>
     <td>
-      {% if bill.status == 0 %}
-      <p><span class="status-pill status-due">{{ '逾期 ' ~ bill.overdue_days ~ ' 天' if bill.overdue_days else '待缴' }}</span></p>
+      <p><span class="status-pill{% if bill.overdue_days %} status-due{% endif %}">{{ labels[bill.payment_stage] }}</span>
+         {% if bill.overdue_days %} · 逾期 {{ bill.overdue_days }} 天{% endif %}</p>
+      {% if bill.payment_stage == 'unpaid' and tab == 'pay' %}
       <form class="inline-actions" method="post" data-api="/api/bills/pay">
         <input name="bill_id" type="hidden" value="{{ bill.bill_id }}">
         <label>支付方式 <select name="method"><option value="balance">模拟余额</option><option value="bank_card">模拟银行卡</option></select></label>
         <button class="btn btn-main" type="submit">模拟支付</button>
         <span data-form-status aria-live="polite"></span>
       </form>
-      {% else %}
-      <p><span class="status-pill">已缴</span>{% if bill.paid_at %} · {{ bill.paid_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}</p>
-      {% if bill.payment_no %}<p class="receipt">模拟支付流水 {{ bill.payment_no }}</p>{% endif %}
+      {% elif (bill.payment_stage == 'awaiting_landlord' and tab == 'receive')
+            or (bill.payment_stage == 'awaiting_tenant' and tab == 'pay') %}
+      <form class="inline-actions" method="post" data-api="/api/bills/{{ bill.bill_id }}/confirm"
+            {% if tab == 'pay' %}data-confirm="确认后本笔账单将模拟结算给发布者。确定继续？"{% endif %}>
+        <button class="btn btn-main" type="submit">{{ '确认账单' if tab == 'receive' else '最终确认并结算' }}</button>
+        <span data-form-status aria-live="polite"></span>
+      </form>
       {% endif %}
+      {% if bill.payment_no %}<p class="receipt">模拟支付流水 {{ bill.payment_no }}</p>{% endif %}
+      {% if bill.settlement_no %}<p class="receipt">模拟结算流水 {{ bill.settlement_no }} · {{ bill.settled_at.strftime('%Y-%m-%d %H:%M') }}</p>{% endif %}
     </td>
   </tr>
   {% endfor %}
   </tbody>
 </table></div>
-{% else %}<section class="box empty-panel"><h2>暂无账单</h2><p>合同签署后会自动生成租金和押金账单。</p>
-  <a class="btn btn-main" href="/contracts.html">查看我的合同</a></section>{% endif %}
+{% else %}
+{{ empty_state('¥', '暂无应收账单' if tab == 'receive' else '暂无账单', '合同签署后会自动生成租金和押金账单。', '查看我的合同', '/contracts.html') }}
+{% endif %}
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "empty_state.html" import empty_state %}
 {% block title %}公告{% endblock %}
 {% block content %}
 <h1>公告</h1>
@@ -8,5 +9,7 @@
   <p>{{ item.category }} · {{ item.published_at.strftime('%Y-%m-%d %H:%M') }}</p>
   <p class="preserve-lines">{{ item.content }}</p>
 </section>
-{% else %}<p>暂无已发布公告。</p>{% endfor %}
+{% else %}
+{{ empty_state('≡', '暂无公告', '新公告发布后会显示在这里。') }}
+{% endfor %}
 {% endblock %}

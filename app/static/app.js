@@ -125,6 +125,13 @@ function setupExternalDetail() {
   photo.addEventListener("error", () => { error.hidden = false; });
   picker.addEventListener("change", showRoom);
   showRoom();
+  setupCatalogActions();
+}
+
+function setupCatalogActions() {
+  const state = JSON.parse(document.querySelector("#catalog-actions").textContent);
+  setupBooking(state);
+  setupFavorite(state);
 }
 
 function setupLogin() {
@@ -200,7 +207,7 @@ function setupList() {
         : number.format(external ? house.area_min : house.area);
       info.append(
         element("h3", house.title),
-        element("p", external ? `${house.city}${house.district} · ${area} ㎡ · ${house.type_count} 个房型`
+        element("p", external ? `${house.city}${house.district} · ${area} ㎡ · ${house.type_count} 个房型${house.publisher ? ` · 发布者 ${house.publisher}` : ""}`
           : `${house.district} · ${area} ㎡ · ${house.orientation}`, "card-meta"),
         actions,
       );
@@ -288,7 +295,7 @@ function setupBooking(house) {
   const help = document.querySelector("#booking-help");
   const options = house.booking_options;
   if (!options) {
-    help.textContent = house.is_owner ? "这是你发布的房源。" : house.status === 3 ? "该房源已租出，暂不可预约。" : "请用普通用户账号预约看房。";
+    help.textContent = "请用普通用户账号预约看房。";
     return;
   }
 
@@ -296,7 +303,7 @@ function setupBooking(house) {
   const timeInput = form.elements.time_slot;
   const button = form.querySelector("button");
   const status = document.querySelector("#booking-status");
-  help.textContent = `看房需至少提前 ${options.lead_hours} 小时预约，时段按北京时间显示。`;
+  help.textContent = `请至少提前 ${options.lead_hours} 小时选择时段，按北京时间显示。`;
   dateInput.min = options.first_date;
   dateInput.value = options.first_date;
 
@@ -316,12 +323,12 @@ function setupBooking(house) {
     const fields = new FormData(form);
     try {
       const booking = await post("/api/bookings", {
-        house_id: house.house_id,
+        ...(house.catalog_ref ? { catalog_ref: house.catalog_ref } : { house_id: house.house_id }),
         booking_date: fields.get("booking_date"),
         time_slot: fields.get("time_slot"),
         contact_phone: fields.get("contact_phone").trim(),
       });
-      status.textContent = `预约成功，预约编号 ${booking.booking_id}，看房时间 ${booking.booking_date} ${booking.time_slot.slice(0, 5)}。`;
+      status.textContent = `预约成功，等待发布者确认。预约编号 ${booking.booking_id}。`;
     } catch (error) {
       handleSessionError(status, error);
     } finally {
@@ -345,6 +352,13 @@ async function setupDetail() {
     document.querySelector("#house-rent").textContent = rent(house);
     document.querySelector("#house-terms").textContent = house.payment_terms;
     document.querySelector("#house-address").textContent = house.address;
+    if (house.publisher) {
+      const attribution = document.querySelector("#house-publisher");
+      const link = attribution.querySelector("a");
+      link.href = `/profile.html?user_id=${house.publisher.user_id}`;
+      link.textContent = house.publisher.nickname;
+      attribution.hidden = false;
+    }
     const houseStatus = document.querySelector("#house-status");
     houseStatus.textContent = statusName(house);
     houseStatus.classList.toggle("status-muted", house.status !== 1);
@@ -382,11 +396,12 @@ function setupFavorite(house) {
   if (!button) return;
   const status = document.querySelector("#favorite-status");
   let favorite = house.favorite;
+  const url = house.catalog_ref ? `/api/catalog/${house.catalog_ref}/favorite` : `/api/houses/${house.house_id}/favorite`;
   button.textContent = favorite ? "取消收藏" : "收藏房源";
   button.addEventListener("click", async () => {
     button.disabled = true;
     try {
-      const result = await post(`/api/houses/${house.house_id}/favorite`, { favorite: !favorite }, true);
+      const result = await post(url, { favorite: !favorite }, true);
       favorite = result.data.favorite;
       button.textContent = favorite ? "取消收藏" : "收藏房源";
       status.textContent = result.message;
@@ -438,12 +453,231 @@ function setupUploadPreviews(input) {
   });
 }
 
+function setupChat() {
+  const thread = document.querySelector("[data-chat-peer]");
+  const peer = thread?.dataset.chatPeer;
+  const contactsStatus = document.querySelector("#contacts-status");
+  const contactsList = document.querySelector("#chat-contacts");
+  const filters = [...document.querySelectorAll("[data-chat-filter]")];
+  const unreadTotal = document.querySelector("[data-unread-total]");
+  const requestTotal = document.querySelector("[data-request-total]");
+  const clock = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" });
+  const calendar = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "numeric", day: "numeric", timeZone: "Asia/Shanghai" });
+  const shortCalendar = new Intl.DateTimeFormat("zh-CN", { month: "numeric", day: "numeric", timeZone: "Asia/Shanghai" });
+  const filterContacts = {
+    messages: contact => Boolean(contact.last_sent_at),
+    friends: contact => contact.is_friend,
+    strangers: contact => !contact.is_friend && Boolean(contact.last_sent_at),
+    requests: contact => contact.incoming,
+  };
+  const emptyText = { messages: "暂无会话", friends: "暂无好友", strangers: "暂无陌生人消息", requests: "暂无好友申请" };
+  let contacts = [];
+  let version;
+  let filter = "messages";
+  let loadingContacts = false;
+
+  function setCount(node, count) {
+    node.textContent = count > 99 ? "99+" : String(count);
+    node.hidden = count === 0;
+  }
+
+  function renderContact(contact) {
+    const link = element("a", "", "chat-contact");
+    link.href = filter === "requests" ? `/profile.html?user_id=${contact.user_id}`
+      : `/chat.html?peer=${contact.user_id}`;
+    if (filter !== "requests" && String(contact.user_id) === peer) link.setAttribute("aria-current", "page");
+    if (contact.has_avatar) {
+      const avatar = new Image(42, 42);
+      avatar.className = "chat-avatar";
+      avatar.alt = "";
+      avatar.src = `/media/avatar/${contact.user_id}`;
+      link.append(avatar);
+    } else {
+      const avatar = element("span", Array.from(contact.nickname)[0], "chat-avatar chat-avatar-placeholder");
+      avatar.setAttribute("aria-hidden", "true");
+      link.append(avatar);
+    }
+    const summary = element("div", "", "chat-contact-summary");
+    summary.append(element("strong", contact.nickname, "chat-contact-name"));
+    if (filter === "requests") {
+      summary.append(element("span", "请求添加你为好友", "chat-contact-preview"));
+    } else if (contact.last_body) {
+      const preview = contact.last_sent_by_me ? `我：${contact.last_body}` : contact.last_body;
+      summary.append(element("span", preview, "chat-contact-preview"));
+    }
+    link.append(summary);
+    if (filter !== "requests" && contact.last_sent_at) {
+      const meta = element("div", "", "chat-contact-meta");
+      const date = new Date(contact.last_sent_at);
+      const timestamp = calendar.format(date) === calendar.format(new Date()) ? clock.format(date) : shortCalendar.format(date);
+      const time = element("time", timestamp);
+      time.dateTime = contact.last_sent_at;
+      time.title = `${calendar.format(date)} ${clock.format(date)}`;
+      meta.append(time);
+      if (contact.unread_count) {
+        const badge = element("span", "", "chat-unread");
+        badge.setAttribute("aria-label", `${contact.unread_count} 条未读消息`);
+        setCount(badge, contact.unread_count);
+        meta.append(badge);
+      }
+      link.append(meta);
+    }
+    return link;
+  }
+
+  function renderContacts() {
+    const visible = contacts.filter(filterContacts[filter]).map(renderContact);
+    contactsList.replaceChildren(...(visible.length ? visible : [element("p", emptyText[filter], "chat-empty")]));
+    setCount(unreadTotal, contacts.reduce((total, contact) => total + contact.unread_count, 0));
+    setCount(requestTotal, contacts.filter(filterContacts.requests).length);
+  }
+
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      filter = button.dataset.chatFilter;
+      filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      renderContacts();
+    });
+  }
+
+  async function refreshContacts() {
+    if (loadingContacts) return;
+    loadingContacts = true;
+    try {
+      const latestContacts = await request("/api/chat/contacts");
+      contactsStatus.textContent = "";
+      const latestVersion = JSON.stringify(latestContacts);
+      if (version === latestVersion) return;
+      contacts = latestContacts;
+      version = latestVersion;
+      renderContacts();
+    } catch (error) {
+      handleSessionError(contactsStatus, error);
+    } finally {
+      loadingContacts = false;
+    }
+  }
+
+  refreshContacts();
+  window.setInterval(() => { if (!document.hidden) refreshContacts(); }, 4500);
+  if (!thread) return;
+
+  const api = `/api/chat/${peer}/messages`;
+  const history = document.querySelector("#chat-history");
+  const messages = document.querySelector("#chat-messages");
+  const older = document.querySelector("#older-messages");
+  const form = document.querySelector("#message-form");
+  const status = document.querySelector("#chat-status");
+  const timeFormat = new Intl.DateTimeFormat("zh-CN", {
+    month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai",
+  });
+  let oldest, latest;
+  let loadingThread = false;
+  let readThrough = 0;
+  let acknowledging = false;
+
+  const isAtBottom = () => history.scrollHeight - history.clientHeight - history.scrollTop < 55;
+
+  async function acknowledgeThread() {
+    if (document.hidden || !isAtBottom() || !latest || latest <= readThrough || acknowledging) return;
+    const through = latest;
+    acknowledging = true;
+    try {
+      await post(`/api/chat/${peer}/read`, { through_id: through });
+      readThrough = through;
+      await refreshContacts();
+    } catch (error) {
+      if (error.status === 401) handleSessionError(status, error);
+    } finally {
+      acknowledging = false;
+    }
+  }
+
+  history.addEventListener("scroll", acknowledgeThread, { passive: true });
+  document.addEventListener("visibilitychange", acknowledgeThread);
+
+  function renderMessage(message) {
+    const row = element("article", "", `chat-message${message.mine ? " chat-mine" : ""}`);
+    const date = new Date(message.sent_at);
+    const time = element("time", timeFormat.format(date));
+    time.dateTime = message.sent_at;
+    row.append(element("p", message.body, "preserve-lines"), time);
+    return row;
+  }
+
+  async function refreshThread(forceScroll = false) {
+    if (loadingThread) return;
+    loadingThread = true;
+    try {
+      const stayAtBottom = forceScroll || !latest || isAtBottom();
+      const recent = await request(latest ? `${api}?after=${latest}` : api);
+      if (!latest) older.hidden = !recent.more;
+      if (recent.messages.length) {
+        oldest ??= recent.messages[0].message_id;
+        latest = recent.messages.at(-1).message_id;
+        messages.querySelector(".chat-empty")?.remove();
+        messages.append(...recent.messages.map(renderMessage));
+      } else if (!latest && !messages.firstChild) {
+        messages.append(element("p", "还没有聊天记录。", "chat-empty"));
+      }
+      status.textContent = "";
+      if (stayAtBottom) history.scrollTop = history.scrollHeight;
+      acknowledgeThread();
+    } catch (error) {
+      handleSessionError(status, error);
+    } finally {
+      loadingThread = false;
+    }
+  }
+
+  older.addEventListener("click", async () => {
+    older.disabled = true;
+    try {
+      const previous = await request(`${api}?before=${oldest}`);
+      const height = history.scrollHeight;
+      const top = history.scrollTop;
+      messages.prepend(...previous.messages.map(renderMessage));
+      if (previous.messages.length) oldest = previous.messages[0].message_id;
+      older.hidden = !previous.more;
+      history.scrollTop = top + history.scrollHeight - height;
+    } catch (error) {
+      handleSessionError(status, error);
+    } finally {
+      older.disabled = false;
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const field = form.elements.body;
+    const body = field.value.trim();
+    if (!body) return;
+    const button = form.querySelector("button");
+    button.disabled = true;
+    status.textContent = "";
+    try {
+      await post(api, { body });
+      if (field.value.trim() === body) field.value = "";
+      await refreshThread(true);
+      await refreshContacts();
+    } catch (error) {
+      handleSessionError(status, error);
+    } finally {
+      button.disabled = false;
+      field.focus();
+    }
+  });
+  refreshThread();
+  window.setInterval(() => { if (!document.hidden) refreshThread(); }, 3000);
+}
+
 for (const form of document.querySelectorAll("form[data-api]")) {
   if (form.elements.photos) setupUploadPreviews(form.elements.photos);
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const status = form.querySelector("[data-form-status]");
-    const body = Object.fromEntries(new FormData(form, event.submitter));
+    const formData = new FormData(form, event.submitter);
+    const body = Object.fromEntries(formData);
     const photos = Array.from(form.elements.photos?.files || []);
     delete body.photos;
     for (const checkbox of form.querySelectorAll('input[type="checkbox"][name]')) {
@@ -467,7 +701,9 @@ for (const form of document.querySelectorAll("form[data-api]")) {
     status.textContent = "正在提交……";
     try {
       let result;
-      if (photos.length) {
+      if (form.hasAttribute("data-multipart")) {
+        result = await request(form.dataset.api, { method: "POST", body: formData }, true);
+      } else if (photos.length) {
         const upload = new FormData();
         upload.set("listing", JSON.stringify(body));
         photos.forEach(photo => upload.append("photos", photo));
@@ -509,5 +745,7 @@ if (logout) {
 
 const pages = {
   login: setupLogin, houses: setupList, detail: setupDetail, "external-detail": setupExternalDetail,
+  "catalog-detail": setupCatalogActions,
+  chat: setupChat,
 };
 pages[document.body.dataset.page]?.();

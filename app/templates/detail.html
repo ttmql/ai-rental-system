@@ -6,7 +6,8 @@
 <p id="detail-status" aria-live="polite">正在读取房源……</p>
 <article id="house-detail" hidden>
   <div class="detail-heading">
-    <div><h1 id="house-title"></h1><p id="house-address"></p></div>
+    <div><h1 id="house-title"></h1><p id="house-address"></p>
+      <p id="house-publisher" hidden>发布者 <a></a></p></div>
     <span id="house-status" class="status-pill"></span>
   </div>
   <div class="detail-layout">
@@ -34,20 +35,7 @@
     <aside class="box booking-panel" aria-labelledby="booking-heading">
       <p class="booking-price"><strong class="price" id="house-rent"></strong></p>
       <p class="booking-terms" id="house-terms"></p>
-      <h2 id="booking-heading">预约看房</h2>
-      <p id="booking-help"></p>
-      <form id="booking-form" class="stacked-form" method="post" hidden>
-        <label>看房日期 <input name="booking_date" type="date" required aria-describedby="booking-help"></label>
-        <label>看房时段 <select name="time_slot" required></select></label>
-        <label>联系电话 <input name="contact_phone" type="tel" inputmode="numeric"
-                            pattern="[0-9]{11}" maxlength="11" autocomplete="tel" required></label>
-        <button class="btn btn-main" type="submit">提交预约</button>
-      </form>
-      <p id="booking-status" aria-live="polite"></p>
-      {% if role == 'user' %}
-      <button class="btn" id="favorite-button" type="button">收藏房源</button>
-      <span id="favorite-status" aria-live="polite"></span>
-      {% endif %}
+      {% include "booking_controls.html" %}
     </aside>
   </div>
 </article>

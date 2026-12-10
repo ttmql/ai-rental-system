@@ -20,6 +20,8 @@
         <a href="/bills.html">我的账单</a>
         <a href="/landlord.html">发布房源</a>
         <a href="/contracts.html">我的合同</a>
+        <a href="/chat.html">聊天</a>
+        <a href="/profile.html">我的</a>
         {% elif role == 'admin' %}
         <a href="/admin.html">管理后台</a>
         {% endif %}
@@ -36,6 +38,6 @@
     <p id="action-message" class="tip" aria-live="polite" hidden></p>
     {% block content %}{% endblock %}
   </main>
-  <footer class="footer">软件工程综合实训 第6组 · 教学演示</footer>
+  <footer class="footer">软件工程综合实训 第6组 · 预约记录仅在本站保存</footer>
 </body>
 </html>

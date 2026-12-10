@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% from "empty_state.html" import empty_state %}
 {% block title %}发布房源{% endblock %}
 {% block content %}
 <h1>发布房源</h1>
-<form class="box entry-form" method="post" data-api="/api/landlord/houses"
+<p><a href="/bookings.html?tab=received">收到的预约</a></p>
+<form id="publish-house" class="box entry-form" method="post" data-api="/api/landlord/houses"
       data-photo-api="/api/landlord/houses/with-photos">
   <label>标题 <input name="title" required maxlength="128"></label>
   <label>区域 <select name="district">{% for district in districts %}<option>{{ district }}</option>{% endfor %}</select></label>
@@ -41,7 +43,23 @@
   <button class="btn btn-main" type="submit">提交审核</button>
   <p data-form-status class="full-row" aria-live="polite"></p>
 </form>
-<h2>我发布的房源</h2>
+<h2 id="published-houses">我发布的房源</h2>
+{% if catalog_houses %}
+<details class="box">
+  <summary>采集房源（{{ catalog_houses | length }} 条）</summary>
+  <div class="table-scroll">
+    <table aria-label="我发布的采集房源">
+      <thead><tr><th scope="col">房源</th><th scope="col">区域</th><th scope="col">来源</th></tr></thead>
+      <tbody>
+      {% for house in catalog_houses %}
+        <tr><td><a href="{{ house.detail_url }}">{{ house.title }}</a></td>
+          <td>{{ house.district }}</td><td>{{ house.catalog_source }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% endif %}
 {% set status_labels = {0:'待审核',1:'已上架',2:'已下架',3:'已租出',4:'已驳回'} %}
 {% for house in houses %}
 <section class="box">
@@ -67,5 +85,9 @@
 <p>有预约或合同记录的房源无法删除。</p>
 {% endif %}
 </section>
-{% else %}<p>暂无房源。</p>{% endfor %}
+{% else %}
+{% if not catalog_houses %}
+{{ empty_state('⌂', '还没有发布房源', '提交房源后，可以在这里查看审核进度和上架状态。', '去发布房源', '#publish-house') }}
+{% endif %}
+{% endfor %}
 {% endblock %}

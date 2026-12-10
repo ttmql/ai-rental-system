@@ -20,7 +20,8 @@ PHOTO_CATEGORIES = ("客厅", "卧室", "厨房", "卫生间", "阳台", "其他
 logger = logging.getLogger(__name__)
 
 
-def prepare_photos(photos: list[UploadFile], categories: list[str] | None) -> list[tuple[bytes, str | None]]:
+def prepare_photos(photos: list[UploadFile], categories: list[str] | None, *,
+                   max_side: int = 2000) -> list[tuple[bytes, str | None]]:
     if not 1 <= len(photos) <= PHOTO_LIMIT:
         raise HTTPException(422, f"请选择 1 至 {PHOTO_LIMIT} 张照片。")
     if categories is not None and (
@@ -39,7 +40,7 @@ def prepare_photos(photos: list[UploadFile], categories: list[str] | None) -> li
                 if image.width * image.height > 48_000_000:
                     raise HTTPException(422, f"第 {number} 张照片像素过多，请缩小后上传。")
                 corrected = ImageOps.exif_transpose(image)
-                corrected.thumbnail((2000, 2000))
+                corrected.thumbnail((max_side, max_side))
                 converted = corrected.convert("RGB")
                 output = BytesIO()
                 converted.save(output, format="JPEG", quality=87)

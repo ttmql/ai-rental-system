@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ '我的' if relationship == 'self' else profile.nickname }}{% endblock %}
+{% block content %}
+<section class="box profile-header">
+  {% if profile.has_avatar %}
+  <img class="profile-avatar" src="/media/avatar/{{ profile.user_id }}" width="88" height="88" alt="">
+  {% else %}
+  <span class="profile-avatar avatar-placeholder" aria-hidden="true">{{ profile.nickname[0] }}</span>
+  {% endif %}
+  <div>
+    <h1>{{ profile.nickname }}</h1>
+    {% if profile.bio %}<p class="preserve-lines">{{ profile.bio }}</p>{% endif %}
+    {% if relationship != 'self' %}
+    <div class="inline-actions">
+      <a class="btn btn-main" href="/chat.html?peer={{ profile.user_id }}">发消息</a>
+      {% if relationship == 'none' %}
+      <form method="post" data-api="/api/friends/{{ profile.user_id }}/request">
+        <button class="btn" type="submit">添加好友</button>
+        <span data-form-status aria-live="polite"></span>
+      </form>
+      {% elif relationship == 'incoming' %}
+      <form method="post" data-api="/api/friends/{{ profile.user_id }}/accept">
+        <button class="btn" type="submit">接受好友申请</button>
+        <span data-form-status aria-live="polite"></span>
+      </form>
+      <form method="post" data-api="/api/friends/{{ profile.user_id }}/decline">
+        <button class="btn" type="submit">拒绝</button>
+        <span data-form-status aria-live="polite"></span>
+      </form>
+      {% else %}
+      <span class="status-pill">{{ '已是好友' if relationship == 'friend' else '好友申请已发送' }}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% if relationship == 'self' %}
+<section class="box profile-edit">
+  <h2>编辑个人资料</h2>
+  <form method="post" class="stacked-form" data-api="/api/profile" data-multipart enctype="multipart/form-data">
+    <label>昵称 <input name="nickname" value="{{ profile.nickname }}" maxlength="32" required></label>
+    <label>简介 <textarea name="bio" rows="4" maxlength="300">{{ profile.bio }}</textarea></label>
+    <label>头像 <input name="avatar" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    {% if profile.has_avatar %}<label><input name="remove_avatar" type="checkbox" value="true"> 移除现有头像</label>{% endif %}
+    <button class="btn btn-main" type="submit">保存资料</button>
+    <p data-form-status aria-live="polite"></p>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

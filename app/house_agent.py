@@ -12,7 +12,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "search_listings",
-            "description": "按用户明确的条件查询可预约站内房源和官网公寓目录。",
+            "description": "按用户明确的条件查询站内房源和官网公寓目录，结果可在详情页预约看房。",
             "parameters": SearchIntent.model_json_schema(),
         },
     },

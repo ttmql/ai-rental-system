@@ -4,10 +4,11 @@ from typing import Annotated
 from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import text
 
 from .db import engine
+from .catalog_listings import CATALOG_PUBLISHER_PHONE, CATALOG_REF_PATTERN, label_catalog_rows, require_catalog_listing
 
 BUSINESS_TIME_ZONE = ZoneInfo("Asia/Shanghai")
 
@@ -20,10 +21,17 @@ class ViewingSlot(StrEnum):
 
 
 class BookingInput(BaseModel):
-    house_id: Annotated[int, Field(gt=0, le=9_223_372_036_854_775_807)]
+    house_id: Annotated[int | None, Field(gt=0, le=9_223_372_036_854_775_807)] = None
+    catalog_ref: str | None = Field(default=None, pattern=CATALOG_REF_PATTERN)
     booking_date: date
     time_slot: ViewingSlot
     contact_phone: str = Field(pattern=r"^[0-9]{11}$")
+
+    @model_validator(mode="after")
+    def validate_target(self):
+        if (self.house_id is None) == (self.catalog_ref is None):
+            raise ValueError("请选择一套房源。")
+        return self
 
 
 def booking_lead_hours(connection):
@@ -88,15 +96,14 @@ def create_booking(tenant_id, booking):
         if tenant_exists is None:
             raise HTTPException(403, "仅普通用户可预约看房。")
 
-        house = connection.execute(text("""
-            SELECT status, landlord_id FROM house WHERE house_id = :house_id FOR SHARE
-        """), {"house_id": booking.house_id}).mappings().one_or_none()
-        if house is None or house["status"] not in (1, 3):
-            raise HTTPException(404, "没有找到这套房源。")
-        if house["landlord_id"] == tenant_id:
-            raise HTTPException(422, "不能预约自己发布的房源。")
-        if house["status"] == 3:
-            raise HTTPException(409, "该房源已租出，暂不可预约。")
+        if booking.catalog_ref:
+            require_catalog_listing(booking.catalog_ref)
+        else:
+            house = connection.execute(text("""
+                SELECT house_id FROM house WHERE house_id = :house_id AND status IN (1, 3) FOR SHARE
+            """), {"house_id": booking.house_id}).scalar_one_or_none()
+            if house is None:
+                raise HTTPException(404, "没有找到这套房源。")
 
         now = datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)
         lead_hours = booking_lead_hours(connection)
@@ -106,13 +113,14 @@ def create_booking(tenant_id, booking):
             raise HTTPException(403, "当前账号因爽约次数超限暂不可预约。")
 
         record = connection.execute(text("""
-            INSERT INTO viewing_booking (tenant_id, house_id, booking_date, time_slot, contact_phone)
-            VALUES (:tenant_id, :house_id, :booking_date, :time_slot, :contact_phone)
-            ON CONFLICT (house_id, booking_date, time_slot) WHERE status = 1 DO NOTHING
-            RETURNING booking_id, house_id, booking_date, time_slot
+            INSERT INTO viewing_booking (tenant_id, house_id, catalog_ref, booking_date, time_slot, contact_phone)
+            VALUES (:tenant_id, :house_id, :catalog_ref, :booking_date, :time_slot, :contact_phone)
+            ON CONFLICT DO NOTHING
+            RETURNING booking_id, house_id, catalog_ref, booking_date, time_slot
         """), {
             "tenant_id": tenant_id,
             "house_id": booking.house_id,
+            "catalog_ref": booking.catalog_ref,
             "booking_date": booking.booking_date,
             "time_slot": slot_time,
             "contact_phone": booking.contact_phone,
@@ -122,17 +130,52 @@ def create_booking(tenant_id, booking):
         return dict(record)
 
 
-def list_bookings(tenant_id):
+BOOKING_OWNERS = """
+    FROM viewing_booking b LEFT JOIN house h USING (house_id)
+    LEFT JOIN sys_user catalog_publisher
+        ON b.catalog_ref IS NOT NULL AND catalog_publisher.phone = :catalog_phone
+        AND catalog_publisher.role_code = 'user'
+"""
+
+
+def list_bookings(user_id, *, received=False):
     with engine.connect() as connection:
         rows = connection.execute(text("""
-            SELECT b.booking_id, b.house_id, h.title, b.booking_date, b.time_slot,
-                   b.contact_phone, b.status, b.cancel_at,
-                   (b.booking_date + b.time_slot > :now) AS upcoming
-            FROM viewing_booking b JOIN house h USING (house_id)
-            WHERE b.tenant_id = :tenant_id
+            SELECT b.booking_id, b.house_id, b.catalog_ref, h.title, b.booking_date, b.time_slot,
+                   CASE WHEN NOT :received OR (b.status = 1 AND b.booking_date + b.time_slot > :now)
+                        THEN b.contact_phone END AS contact_phone,
+                   b.status, b.cancel_at, b.publisher_confirmed_at,
+                   (b.booking_date + b.time_slot > :now) AS upcoming,
+                   b.tenant_id, COALESCE(profile.nickname, tenant.real_name) AS tenant_name
+        """ + BOOKING_OWNERS + """
+            JOIN sys_user tenant ON tenant.user_id = b.tenant_id
+            LEFT JOIN user_profile profile ON profile.user_id = b.tenant_id
+            WHERE (NOT :received AND b.tenant_id = :user_id)
+               OR (:received AND COALESCE(h.landlord_id, catalog_publisher.user_id) = :user_id)
             ORDER BY b.booking_date DESC, b.time_slot DESC, b.booking_id DESC
-        """), {"tenant_id": tenant_id, "now": datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)})
-        return [dict(row) for row in rows.mappings()]
+        """), {"user_id": user_id, "received": received, "catalog_phone": CATALOG_PUBLISHER_PHONE,
+                "now": datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)})
+        return list(label_catalog_rows(rows.mappings()))
+
+
+def confirm_booking(publisher_id, booking_id):
+    params = {"user_id": publisher_id, "id": booking_id, "catalog_phone": CATALOG_PUBLISHER_PHONE}
+    with engine.begin() as connection:
+        record = connection.execute(text("""
+            SELECT b.status, b.publisher_confirmed_at, b.booking_date, b.time_slot
+        """ + BOOKING_OWNERS + """
+            WHERE b.booking_id = :id AND COALESCE(h.landlord_id, catalog_publisher.user_id) = :user_id
+            FOR UPDATE OF b
+        """), params).mappings().one_or_none()
+        if record is None:
+            raise HTTPException(404, "没有找到你收到的预约。")
+        now = datetime.now(BUSINESS_TIME_ZONE).replace(tzinfo=None)
+        if record["status"] != 1 or datetime.combine(record["booking_date"], record["time_slot"]) <= now:
+            raise HTTPException(409, "预约已取消或看房时段已结束。")
+        if record["publisher_confirmed_at"] is None:
+            connection.execute(text("""
+                UPDATE viewing_booking SET publisher_confirmed_at = :now WHERE booking_id = :id
+            """), {**params, "now": now})
 
 
 def cancel_booking(tenant_id, booking_id):
